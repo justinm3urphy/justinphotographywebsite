@@ -196,6 +196,12 @@ body.scrolled .navbar {
     text-transform: lowercase;
 }
 
+.logo a {
+    display: inline-block;
+    padding: 0.5rem 0.5rem 0.5rem 0; /* the glyph is 21 px tall; the target is 36 px (iPads get this nav) */
+    margin-left: 0;
+}
+
 .nav-menu {
     display: flex;
     gap: 2.5rem;
@@ -1412,8 +1418,10 @@ a.client-link:active {
 }
 
 .client-frame {
-    width: 7.5rem;
-    aspect-ratio: 4 / 5;
+    /* Landscape slot, no taller than the logo: every row is the same height
+       whether or not it has a frame. */
+    width: 6rem;
+    height: 4rem;
     border-radius: 3px;
     overflow: hidden;
     opacity: 1;
@@ -1706,6 +1714,7 @@ a.client-link:active {
         grid-template-columns: 3rem 1fr auto;
         gap: 1rem;
         padding: 1rem 0;
+        min-height: 6.5rem; /* a two-line note's height, so one-line rows match */
     }
 
     .client-row .client-logo {
@@ -1714,7 +1723,8 @@ a.client-link:active {
     }
 
     .client-frame {
-        width: 4.5rem;
+        width: 4rem;
+        height: 3rem;
     }
 
     .client-arrow {

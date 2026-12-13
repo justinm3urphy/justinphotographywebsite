@@ -315,3 +315,11 @@ images/gallery/4x5/149-MSP07855-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2025-
 images/gallery/4x5/150-f15-cap-day.jpg |  |  | export has no camera data
 images/gallery/4x5/151-aus-p8.jpg |  |  | export has no camera data
 images/gallery/4x5/153-MSP00845-Enhanced-NR.jpg |  | 1/2000s f/8 344mm | 2025-07-05 . FE 200-600mm
+
+# --- commission ---
+images/projects/commission/4x5/DSC07451.jpg |  |  | export has no camera data
+images/projects/commission/4x5/DSC07493.jpg |  |  | export has no camera data
+images/projects/commission/5x4/DSC07414.jpg |  |  | export has no camera data
+
+# --- food ---
+images/projects/food/4x5/DSC07165.jpg |  |  | export has no camera data

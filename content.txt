@@ -62,11 +62,13 @@ The whisky, behind the bar
 Park Bench Deli
 
 [clients.park-bench-deli.note]
+Sandwiches and the bar, for the online menu
 
 [clients.isaac-thread.name]
 Isaac Thread
 
 [clients.isaac-thread.note]
+Bags and backpacks, shot around town
 
 [clients.naga.name]
 Naga
