@@ -141,12 +141,22 @@ TO CAPTION PHOTOS  (the line under a photo in the viewer)
 
        images/projects/f1/4x5/DSC00901.jpg | Marina Bay, Saturday night | 1/30s f/4 200mm
 
-  Type a caption after the first | and, if you like, the camera
-  settings after the second. Both are optional. The caption also
-  becomes the photo's alt text, which is what Google Images reads -
-  so "Lotus Emira, Sentosa" is worth far more than nothing. Leave the
-  path alone. Run UPDATE WEBSITE.bat; new photos are added to the list
+  Type a caption after the first |. The caption also becomes the
+  photo's alt text, which is what Google Images reads - so "Lotus
+  Emira, Sentosa" is worth far more than nothing. Leave the path
+  alone. Run UPDATE WEBSITE.bat; new photos are added to the list
   for you each time it runs.
+
+  The camera settings (third column) are filled in FOR YOU: step 5 of
+  the updater finds each photo in F:\Lightroom Export and
+  H:\My Drive\Lightroom Export (same filename, then a pixel check so a
+  reused Sony number can't pick the wrong frame) and copies the
+  shutter / aperture / focal length out of the export. It only fills
+  empty cells, so anything you type stays. A fourth column holds the
+  date and lens as a memory jog while you caption; the site ignores
+  it. _scripts\caption-hints.txt (not published) also says which
+  export folder each frame came from. Photos it can't find - older
+  exports, different crops - just stay blank; type them if you care.
 
   The viewer always shows "album . 07 / 43" under the photo even
   without captions.

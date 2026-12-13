@@ -18,7 +18,7 @@ $ErrorActionPreference = "Stop"
 function Step($n, $title) {
     Write-Host ""
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "  STEP $n of 4 - $title" -ForegroundColor Cyan
+    Write-Host "  STEP $n of 5 - $title" -ForegroundColor Cyan
     Write-Host "============================================================" -ForegroundColor Cyan
 }
 
@@ -93,6 +93,26 @@ Step 4 "Rebuilding the photo grids and pages"
 try {
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\sync-website.ps1"
     if ($LASTEXITCODE) { $failed = $true }
+} catch {
+    Write-Host "  PROBLEM: $_" -ForegroundColor Red
+    $failed = $true
+}
+
+# --- 5. camera settings from the Lightroom exports ----------------------------
+# Runs after the sync so captions.txt already lists any new photos. If it
+# fills anything, the pages are rebuilt once more so the viewer shows it.
+Step 5 "Reading camera settings from your Lightroom exports"
+try {
+    if (Test-Path "$PSScriptRoot\Fill-Captions.ps1") {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\Fill-Captions.ps1"
+        if ($LASTEXITCODE -eq 2) {
+            Write-Host "  Rebuilding pages with the new settings..."
+            & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\sync-website.ps1" | Out-Null
+            if ($LASTEXITCODE) { $failed = $true }
+        } elseif ($LASTEXITCODE) { $failed = $true }
+    } else {
+        Write-Host "  Fill-Captions.ps1 not found - skipping." -ForegroundColor Yellow
+    }
 } catch {
     Write-Host "  PROBLEM: $_" -ForegroundColor Red
     $failed = $true

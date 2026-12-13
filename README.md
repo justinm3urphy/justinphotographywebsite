@@ -27,7 +27,7 @@ To undo a bad publish: `git revert HEAD && git push`.
 | Path | What it is |
 |---|---|
 | `content.txt` | **All site wording.** Edit this, not the HTML. Never rename a `[heading]`. |
-| `captions.txt` | One line per photo: `path \| caption \| settings`. Caption = alt text + the line under the photo in the viewer. The build lists new photos here for you. |
+| `captions.txt` | One line per photo: `path \| caption \| settings \| hint`. Caption = alt text + the line under the photo in the viewer. The build lists new photos here and fills the settings from the Lightroom exports on `F:` / `H:` (`_scripts/Fill-Captions.ps1`); you write the captions. |
 | `images/` | All photos. `projects/<name>/4x5/`, `gallery/4x5/`, `main_page/background/`. `thumbs/` is auto-generated — don't touch. |
 | `styles.css` | All styling. Global colours are the `:root` variables at the top. |
 | `script.js` | Lightbox and the photo viewer (with the caption strip), the reveal-on-scroll, the hero album crossfade, the gallery light table and the gear stage on Meet Me. |

@@ -14,304 +14,304 @@
 # ============================================================
 
 # --- automotive ---
-images/projects/automotive/4x5/DSC04251.jpg | | 
-images/projects/automotive/4x5/DSC04283.jpg | | 
-images/projects/automotive/4x5/DSC06880.jpg | | 
-images/projects/automotive/4x5/DSC08716.jpg | | 
-images/projects/automotive/4x5/DSC08763.jpg | | 
-images/projects/automotive/4x5/MSP00037.jpg | | 
-images/projects/automotive/4x5/MSP00664.jpg | | 
-images/projects/automotive/4x5/MSP00712.jpg | | 
-images/projects/automotive/4x5/MSP01339.jpg | | 
-images/projects/automotive/4x5/MSP01560.jpg | | 
-images/projects/automotive/4x5/MSP03713.jpg | | 
-images/projects/automotive/4x5/MSP03866.jpg | | 
-images/projects/automotive/4x5/MSP04316-Enhanced-NR.jpg | | 
-images/projects/automotive/4x5/MSP04529-Enhanced-NR.jpg | | 
-images/projects/automotive/4x5/MSP04638.jpg | | 
-images/projects/automotive/4x5/MSP04645.jpg | | 
-images/projects/automotive/4x5/MSP04675-Edit.jpg | | 
-images/projects/automotive/4x5/MSP04691.jpg | | 
-images/projects/automotive/4x5/MSP07514.jpg | | 
-images/projects/automotive/4x5/MSP09058.jpg | | 
-images/projects/automotive/4x5/MSP09107(1).jpg | | 
-images/projects/automotive/5x4/DSC03593-Enhanced-NR.jpg | | 
-images/projects/automotive/5x4/DSC08704.jpg | | 
-images/projects/automotive/5x4/MSP00388-Edit-Edit.jpg | | 
-images/projects/automotive/5x4/MSP02593-Enhanced-NR.jpg | | 
-images/projects/automotive/5x4/MSP05267-Enhanced-NR.jpg | | 
-images/projects/automotive/5x4/MSP05878-Enhanced-NR.jpg | | 
-images/projects/automotive/16x9/MSP04004-Edit.jpg | | 
-images/projects/automotive/16x9/MSP04550-Edit.jpg | | 
-images/projects/automotive/16x9/MSP08453.jpg | | 
-images/projects/automotive/16x9/MSP09455-Enhanced-NR.jpg | | 
+images/projects/automotive/4x5/DSC04251.jpg |  |  | same name in exports, different frame or crop
+images/projects/automotive/4x5/DSC04283.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC06880.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08716.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08763.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/MSP00037.jpg |  | 1/40s f/2.8 59mm | 2026-04-26 . 24-70mm
+images/projects/automotive/4x5/MSP00664.jpg |  | 1/30s f/10 24mm | 2025-12-05 . 24-70mm
+images/projects/automotive/4x5/MSP00712.jpg |  | 1/30s f/10 24mm | 2025-12-05 . 24-70mm
+images/projects/automotive/4x5/MSP01339.jpg |  |  | not in exports
+images/projects/automotive/4x5/MSP01560.jpg |  |  | not in exports
+images/projects/automotive/4x5/MSP03713.jpg |  | 1/200s f/2.8 70mm | 2026-06-27 . 24-70mm
+images/projects/automotive/4x5/MSP03866.jpg |  | 1/125s f/4.5 35mm | 2026-06-27 . 24-70mm
+images/projects/automotive/4x5/MSP04316-Enhanced-NR.jpg |  |  | not in exports
+images/projects/automotive/4x5/MSP04529-Enhanced-NR.jpg |  |  | not in exports
+images/projects/automotive/4x5/MSP04638.jpg |  | 1/60s f/4.5 28mm | 2026-07-22 . 24-70mm
+images/projects/automotive/4x5/MSP04645.jpg |  | 1/60s f/4.5 48mm | 2026-07-22 . 24-70mm
+images/projects/automotive/4x5/MSP04675-Edit.jpg |  | 1/60s f/4.5 34mm | 2026-07-22 . 24-70mm
+images/projects/automotive/4x5/MSP04691.jpg |  | 1/60s f/4.5 24mm | 2026-07-22 . 24-70mm
+images/projects/automotive/4x5/MSP07514.jpg |  | 1/125s f/2.8 70mm | 2026-09-05 . FE 70-200mm
+images/projects/automotive/4x5/MSP09058.jpg |  | 1/60s f/4.5 24mm | 2025-03-01 . 24-70mm
+images/projects/automotive/4x5/MSP09107(1).jpg |  |  | not in exports
+images/projects/automotive/5x4/DSC03593-Enhanced-NR.jpg |  | 1/60s f/2.8 70mm | 2024-07-22 . 24-70mm
+images/projects/automotive/5x4/DSC08704.jpg |  |  | export has no camera data
+images/projects/automotive/5x4/MSP00388-Edit-Edit.jpg |  | 3.2s f/5.6 24mm | 2025-12-04 . 24-70mm
+images/projects/automotive/5x4/MSP02593-Enhanced-NR.jpg |  |  | not in exports
+images/projects/automotive/5x4/MSP05267-Enhanced-NR.jpg |  |  | not in exports
+images/projects/automotive/5x4/MSP05878-Enhanced-NR.jpg |  |  | not in exports
+images/projects/automotive/16x9/MSP04004-Edit.jpg |  | 1/25s f/4.5 28mm | 2026-06-27 . 24-70mm
+images/projects/automotive/16x9/MSP04550-Edit.jpg |  | 1/25s f/4.5 25mm | 2026-06-27 . 24-70mm
+images/projects/automotive/16x9/MSP08453.jpg |  | 1/30s f/4.5 20mm | 2026-09-05 . Viltrox 20mm
+images/projects/automotive/16x9/MSP09455-Enhanced-NR.jpg |  | 1/60s f/4.5 42mm | 2025-03-01 . 24-70mm
 
 # --- aviation ---
-images/projects/aviation/4x5/DSC01504-Edit-Enhanced-SR.jpg | | 
-images/projects/aviation/4x5/DSC06138-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP00760-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP00763-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP01030.jpg | | 
-images/projects/aviation/4x5/MSP03337.jpg | | 
-images/projects/aviation/4x5/MSP06061.jpg | | 
-images/projects/aviation/4x5/MSP06375-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP06467-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP06484-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP06569-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP06574.jpg | | 
-images/projects/aviation/4x5/MSP06948-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP07968-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP07986-Enhanced-NR.jpg | | 
-images/projects/aviation/4x5/MSP09457.jpg | | 
-images/projects/aviation/4x5/MSP09906.jpg | | 
-images/projects/aviation/5x4/DSC04556-Enhanced-NR.jpg | | 
-images/projects/aviation/16x9/DSC02640-Enhanced-NR-Edit-SR.jpg | | 
-images/projects/aviation/16x9/DSC05217.jpg | | 
-images/projects/aviation/16x9/DSC07803.jpg | | 
-images/projects/aviation/16x9/DSC08027-Enhanced-NR-Edit-SR.jpg | | 
-images/projects/aviation/16x9/MSP00968-2.jpg | | 
-images/projects/aviation/16x9/MSP03154.jpg | | 
-images/projects/aviation/16x9/MSP06544-Enhanced-NR.jpg | | 
-images/projects/aviation/16x9/MSP06558-Edit.jpg | | 
-images/projects/aviation/16x9/MSP07039-Enhanced-NR.jpg | | 
-images/projects/aviation/16x9/MSP07913-Enhanced-NR.jpg | | 
-images/projects/aviation/16x9/MSP08267.jpg | | 
+images/projects/aviation/4x5/DSC01504-Edit-Enhanced-SR.jpg |  | 1/1600s f/7.1 600mm | 2024-12-30 . FE 200-600mm
+images/projects/aviation/4x5/DSC06138-Enhanced-NR.jpg |  | 1/2000s f/6.3 600mm | 2024-10-15 . FE 200-600mm
+images/projects/aviation/4x5/MSP00760-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-05 . FE 200-600mm
+images/projects/aviation/4x5/MSP00763-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-05 . FE 200-600mm
+images/projects/aviation/4x5/MSP01030.jpg |  | 1/3200s f/8 600mm | 2026-02-01 . FE 200-600mm
+images/projects/aviation/4x5/MSP03337.jpg |  | 1/3200s f/8 600mm | 2026-02-01 . FE 200-600mm
+images/projects/aviation/4x5/MSP06061.jpg |  | 1/3200s f/9 600mm | 2026-02-08 . FE 200-600mm
+images/projects/aviation/4x5/MSP06375-Enhanced-NR.jpg |  | 1/2000s f/6.3 493mm | 2025-05-11 . FE 200-600mm
+images/projects/aviation/4x5/MSP06467-Enhanced-NR.jpg |  | 1/2000s f/6.3 600mm | 2025-05-11 . FE 200-600mm
+images/projects/aviation/4x5/MSP06484-Enhanced-NR.jpg |  | 1/2000s f/6.3 600mm | 2025-05-11 . FE 200-600mm
+images/projects/aviation/4x5/MSP06569-Enhanced-NR.jpg |  | 1/1600s f/8 600mm | 2025-05-11 . FE 200-600mm
+images/projects/aviation/4x5/MSP06574.jpg |  | 1/80s f/20 600mm | 2026-02-08 . FE 200-600mm
+images/projects/aviation/4x5/MSP06948-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-19 . FE 200-600mm
+images/projects/aviation/4x5/MSP07968-Enhanced-NR.jpg |  | 1/1250s f/8 391mm | 2025-05-11 . FE 200-600mm
+images/projects/aviation/4x5/MSP07986-Enhanced-NR.jpg |  | 1/800s f/8 600mm | 2025-07-26 . FE 200-600mm
+images/projects/aviation/4x5/MSP09457.jpg |  | 1/1600s f/6.3 600mm | 2026-04-24 . FE 200-600mm
+images/projects/aviation/4x5/MSP09906.jpg |  | 1/160s f/16 600mm | 2026-02-01 . FE 200-600mm
+images/projects/aviation/5x4/DSC04556-Enhanced-NR.jpg |  |  | export has no camera data
+images/projects/aviation/16x9/DSC02640-Enhanced-NR-Edit-SR.jpg |  | 1/320s f/5.6 200mm | 2023-09-09 . FE 70-200mm
+images/projects/aviation/16x9/DSC05217.jpg |  | 1/100s f/18 600mm | 2024-10-11 . FE 200-600mm
+images/projects/aviation/16x9/DSC07803.jpg |  | 1/1600s f/8 600mm | 2024-08-06 . FE 200-600mm
+images/projects/aviation/16x9/DSC08027-Enhanced-NR-Edit-SR.jpg |  | 1/100s f/18 400mm | 2024-12-04 . FE 200-600mm
+images/projects/aviation/16x9/MSP00968-2.jpg |  | 1/20s f/2.8 200mm | 2026-05-21 . FE 70-200mm
+images/projects/aviation/16x9/MSP03154.jpg |  | 1/1600s f/8 376mm | 2026-01-23 . FE 200-600mm
+images/projects/aviation/16x9/MSP06544-Enhanced-NR.jpg |  | 1/1600s f/8 600mm | 2025-05-11 . FE 200-600mm
+images/projects/aviation/16x9/MSP06558-Edit.jpg |  | 1/100s f/16 600mm | 2026-01-30 . FE 200-600mm
+images/projects/aviation/16x9/MSP07039-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-19 . FE 200-600mm
+images/projects/aviation/16x9/MSP07913-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2025-04-17 . FE 200-600mm
+images/projects/aviation/16x9/MSP08267.jpg |  | 1/40s f/8 67mm | 2026-01-31 . 24-70mm
 
 # --- commission ---
-images/projects/commission/4x5/DSC00355.jpg | | 
-images/projects/commission/4x5/DSC00371.jpg | | 
-images/projects/commission/4x5/DSC00482.jpg | | 
-images/projects/commission/4x5/DSC00494.jpg | | 
-images/projects/commission/4x5/DSC00495.jpg | | 
+images/projects/commission/4x5/DSC00355.jpg |  |  | not in exports
+images/projects/commission/4x5/DSC00371.jpg |  |  | not in exports
+images/projects/commission/4x5/DSC00482.jpg |  |  | not in exports
+images/projects/commission/4x5/DSC00494.jpg |  |  | not in exports
+images/projects/commission/4x5/DSC00495.jpg |  |  | not in exports
 
 # --- concerts ---
-images/projects/concerts/4x5/DSC01805-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC01861-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC02041-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC02095.jpg | | 
-images/projects/concerts/4x5/DSC02118-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC02171-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC02173.jpg | | 
-images/projects/concerts/4x5/DSC02194-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC02260-Enhanced-NR.jpg | | 
-images/projects/concerts/4x5/DSC02300.jpg | | 
-images/projects/concerts/4x5/DSC02349.jpg | | 
-images/projects/concerts/4x5/DSC02433.jpg | | 
-images/projects/concerts/4x5/DSC05890.jpg | | 
-images/projects/concerts/4x5/DSC05903.jpg | | 
-images/projects/concerts/4x5/DSC05947.jpg | | 
-images/projects/concerts/4x5/DSC06116.jpg | | 
-images/projects/concerts/4x5/DSC06189.jpg | | 
-images/projects/concerts/4x5/DSC06359.jpg | | 
-images/projects/concerts/4x5/DSC06455.jpg | | 
-images/projects/concerts/4x5/DSC06487.jpg | | 
-images/projects/concerts/4x5/DSC06556.jpg | | 
-images/projects/concerts/4x5/DSC06634.jpg | | 
-images/projects/concerts/4x5/DSC06735.jpg | | 
-images/projects/concerts/4x5/DSC06803.jpg | | 
+images/projects/concerts/4x5/DSC01805-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/projects/concerts/4x5/DSC01861-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/projects/concerts/4x5/DSC02041-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/projects/concerts/4x5/DSC02095.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC02118-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/projects/concerts/4x5/DSC02171-Enhanced-NR.jpg |  | 1/500s f/6.3 470mm | 2024-09-20 . FE 200-600mm
+images/projects/concerts/4x5/DSC02173.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC02194-Enhanced-NR.jpg |  | 1/500s f/6.3 506mm | 2024-09-20 . FE 200-600mm
+images/projects/concerts/4x5/DSC02260-Enhanced-NR.jpg |  | 1/320s f/5.6 295mm | 2024-09-20 . FE 200-600mm
+images/projects/concerts/4x5/DSC02300.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC02349.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC02433.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC05890.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC05903.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC05947.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06116.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06189.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06359.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06455.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06487.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06556.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06634.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06735.jpg |  |  | export has no camera data
+images/projects/concerts/4x5/DSC06803.jpg |  |  | export has no camera data
 
 # --- f1 ---
-images/projects/f1/4x5/DSC00901.jpg | | 
-images/projects/f1/4x5/DSC02287-Enhanced-NR.jpg | | 
-images/projects/f1/4x5/DSC02495-Enhanced-NR.jpg | | 
-images/projects/f1/4x5/DSC02552-Enhanced-NR.jpg | | 
-images/projects/f1/4x5/DSC02607-Enhanced-NR.jpg | | 
-images/projects/f1/4x5/DSC02651-Enhanced-NR.jpg | | 
-images/projects/f1/4x5/DSC03085.jpg | | 
-images/projects/f1/4x5/DSC03883.jpg | | 
-images/projects/f1/4x5/DSC04245.jpg | | 
-images/projects/f1/4x5/DSC04293.jpg | | 
-images/projects/f1/4x5/DSC04302.jpg | | 
-images/projects/f1/4x5/DSC04539.jpg | | 
-images/projects/f1/4x5/DSC04767.jpg | | 
-images/projects/f1/4x5/DSC04873.jpg | | 
-images/projects/f1/4x5/DSC04950.jpg | | 
-images/projects/f1/4x5/DSC05088.jpg | | 
-images/projects/f1/4x5/DSC05385.jpg | | 
-images/projects/f1/4x5/MSP05735.jpg | | 
-images/projects/f1/4x5/MSP07371.jpg | | 
-images/projects/f1/5x4/DSC03488.jpg | | 
-images/projects/f1/5x4/DSC04020.jpg | | 
-images/projects/f1/5x4/DSC04222.jpg | | 
-images/projects/f1/5x4/DSC04757.jpg | | 
-images/projects/f1/5x4/DSC04933.jpg | | 
+images/projects/f1/4x5/DSC00901.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC02287-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC02495-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC02552-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC02607-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC02651-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC03085.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC03883.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04245.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04293.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04302.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04539.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04767.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04873.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC04950.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC05088.jpg |  |  | export has no camera data
+images/projects/f1/4x5/DSC05385.jpg |  |  | export has no camera data
+images/projects/f1/4x5/MSP05735.jpg |  | 1/25s f/22 35mm | 2026-08-30 . 24-70mm
+images/projects/f1/4x5/MSP07371.jpg |  | 1/2000s f/2.8 47mm | 2025-07-20 . 24-70mm
+images/projects/f1/5x4/DSC03488.jpg |  |  | export has no camera data
+images/projects/f1/5x4/DSC04020.jpg |  |  | export has no camera data
+images/projects/f1/5x4/DSC04222.jpg |  |  | export has no camera data
+images/projects/f1/5x4/DSC04757.jpg |  |  | export has no camera data
+images/projects/f1/5x4/DSC04933.jpg |  |  | export has no camera data
 
 # --- food ---
-images/projects/food/4x5/DSC01244.jpg | | 
-images/projects/food/4x5/DSC03369.jpg | | 
-images/projects/food/4x5/DSC03489.jpg | | 
-images/projects/food/4x5/DSC03504.jpg | | 
-images/projects/food/4x5/DSC03513.jpg | | 
-images/projects/food/4x5/DSC06005.jpg | | 
-images/projects/food/4x5/DSC06018.jpg | | 
-images/projects/food/4x5/DSC06148.jpg | | 
-images/projects/food/4x5/DSC06325.jpg | | 
-images/projects/food/4x5/DSC06353.jpg | | 
-images/projects/food/4x5/DSC06364.jpg | | 
-images/projects/food/4x5/DSC06376.jpg | | 
-images/projects/food/4x5/DSC06386.jpg | | 
-images/projects/food/4x5/DSC06481.jpg | | 
-images/projects/food/4x5/DSC07318.jpg | | 
-images/projects/food/4x5/DSC07328.jpg | | 
-images/projects/food/4x5/DSC07548.jpg | | 
-images/projects/food/4x5/DSC07644.jpg | | 
-images/projects/food/4x5/DSC07668.jpg | | 
-images/projects/food/4x5/DSC07948.jpg | | 
-images/projects/food/4x5/DSC08125.jpg | | 
-images/projects/food/4x5/DSC08750.jpg | | 
-images/projects/food/4x5/DSC09979.jpg | | 
-images/projects/food/4x5/MSP05112-Enhanced-NR.jpg | | 
-images/projects/food/4x5/MSP05163-Enhanced-NR.jpg | | 
-images/projects/food/5x4/DSC08904.jpg | | 
+images/projects/food/4x5/DSC01244.jpg |  |  | same name in exports, different frame or crop
+images/projects/food/4x5/DSC03369.jpg |  | 1/100s f/3.2 70mm | 2022-06-23 . 24-70mm
+images/projects/food/4x5/DSC03489.jpg |  | 1/20s f/5.6 70mm | 2022-06-23 . 24-70mm
+images/projects/food/4x5/DSC03504.jpg |  | 1/200s f/4 60mm | 2022-06-23 . 24-70mm
+images/projects/food/4x5/DSC03513.jpg |  | 1/25s f/5 24mm | 2022-06-23 . 24-70mm
+images/projects/food/4x5/DSC06005.jpg |  |  | same name in exports, different frame or crop
+images/projects/food/4x5/DSC06018.jpg |  |  | not in exports
+images/projects/food/4x5/DSC06148.jpg |  |  | not in exports
+images/projects/food/4x5/DSC06325.jpg |  |  | not in exports
+images/projects/food/4x5/DSC06353.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC06364.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC06376.jpg |  |  | not in exports
+images/projects/food/4x5/DSC06386.jpg |  |  | not in exports
+images/projects/food/4x5/DSC06481.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC07318.jpg |  |  | same name in exports, different frame or crop
+images/projects/food/4x5/DSC07328.jpg |  |  | not in exports
+images/projects/food/4x5/DSC07548.jpg |  |  | not in exports
+images/projects/food/4x5/DSC07644.jpg |  |  | not in exports
+images/projects/food/4x5/DSC07668.jpg |  | 1/800s f/3.5 70mm | 2022-06-15 . 24-70mm
+images/projects/food/4x5/DSC07948.jpg |  | 1/80s f/3.2 70mm | 2022-06-15 . 24-70mm
+images/projects/food/4x5/DSC08125.jpg |  | 1/100s f/2.8 70mm | 2022-06-15 . 24-70mm
+images/projects/food/4x5/DSC08750.jpg |  | 1/50s f/3.2 70mm | 2022-06-15 . 24-70mm
+images/projects/food/4x5/DSC09979.jpg |  |  | not in exports
+images/projects/food/4x5/MSP05112-Enhanced-NR.jpg |  |  | not in exports
+images/projects/food/4x5/MSP05163-Enhanced-NR.jpg |  |  | not in exports
+images/projects/food/5x4/DSC08904.jpg |  | 1/13s f/6.3 37mm | 2022-06-15 . 24-70mm
 
 # --- gallery ---
-images/gallery/16x9/001-MSP07270.jpg | | 
-images/gallery/4x5/002-MSP04691.jpg | | 
-images/gallery/16x9/003-DSC07803.jpg | | 
-images/gallery/4x5/004-DSC01244.jpg | | 
-images/gallery/16x9/005-MSP04550-Edit.jpg | | 
-images/gallery/4x5/006-MSP06061.jpg | | 
-images/gallery/4x5/007-DSC02651-Enhanced-NR.jpg | | 
-images/gallery/4x5/008-DSC03958.jpg | | 
-images/gallery/16x9/009-MSP03154.jpg | | 
-images/gallery/4x5/010-DSC06487.jpg | | 
-images/gallery/4x5/011-DSC08697.jpg | | 
-images/gallery/16x9/012-MSP07342.jpg | | 
-images/gallery/4x5/013-DSC03369.jpg | | 
-images/gallery/4x5/014-MSP03337.jpg | | 
-images/gallery/4x5/015-MSP07514.jpg | | 
-images/gallery/4x5/016-DSC08075.jpg | | 
-images/gallery/16x9/017-MSP00968-2.jpg | | 
-images/gallery/4x5/018-DSC06376.jpg | | 
-images/gallery/4x5/019-MSP04638.jpg | | 
-images/gallery/4x5/020-MSP09682-Enhanced-NR.jpg | | 
-images/gallery/16x9/021-MSP08267.jpg | | 
-images/gallery/4x5/022-DSC01805-Enhanced-NR.jpg | | 
-images/gallery/4x5/023-DSC09479.jpg | | 
-images/gallery/4x5/024-MSP06484-Enhanced-NR.jpg | | 
-images/gallery/16x9/025-DSC04222.jpg | | 
-images/gallery/4x5/026-DSC07548.jpg | | 
-images/gallery/4x5/027-DSC08049.jpg | | 
-images/gallery/16x9/028-DSC05217.jpg | | 
-images/gallery/16x9/029-MSP09455-Enhanced-NR.jpg | | 
-images/gallery/4x5/030-MSP00855.jpg | | 
-images/gallery/16x9/031-MSP08058.jpg | | 
-images/gallery/4x5/032-MSP05112-Enhanced-NR.jpg | | 
-images/gallery/4x5/033-DSC09146.jpg | | 
-images/gallery/4x5/034-MSP06574.jpg | | 
-images/gallery/4x5/035-MSP03713.jpg | | 
-images/gallery/16x9/036-MSP07913-Enhanced-NR.jpg | | 
-images/gallery/4x5/037-DSC05947.jpg | | 
-images/gallery/4x5/038-DSC01345-Edit-Enhanced-SR-2.jpg | | 
-images/gallery/4x5/039-MSP00712.jpg | | 
-images/gallery/4x5/040-MSP09906.jpg | | 
-images/gallery/4x5/041-DSC09447.jpg | | 
-images/gallery/4x5/042-DSC08712-2.jpg | | 
-images/gallery/16x9/043-MSP07039-Enhanced-NR.jpg | | 
-images/gallery/4x5/044-MSP04675-Edit.jpg | | 
-images/gallery/4x5/045-DSC06148.jpg | | 
-images/gallery/16x9/046-DSC02640-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/047-DSC09554.jpg | | 
-images/gallery/4x5/048-DSC02118-Enhanced-NR.jpg | | 
-images/gallery/4x5/049-MSP09457.jpg | | 
-images/gallery/4x5/050-MSP03866.jpg | | 
-images/gallery/16x9/051-MSP08259.jpg | | 
-images/gallery/4x5/052-MSP06375-Enhanced-NR.jpg | | 
-images/gallery/4x5/053-DSC02607-Enhanced-NR.jpg | | 
-images/gallery/4x5/054-long-expo-marina-bay.jpg | | 
-images/gallery/4x5/055-DSC07508.jpg | | 
-images/gallery/4x5/056-DSC07318.jpg | | 
-images/gallery/4x5/057-DSC03638.jpg | | 
-images/gallery/16x9/058-DSC08027-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/16x9/059-MSP08453.jpg | | 
-images/gallery/4x5/060-DSC06556.jpg | | 
-images/gallery/16x9/061-MSP06544-Enhanced-NR.jpg | | 
-images/gallery/4x5/062-DSC01387-Edit-2.jpg | | 
-images/gallery/4x5/063-DSC04767.jpg | | 
-images/gallery/4x5/064-DSC09610.jpg | | 
-images/gallery/4x5/065-MSP06569-Enhanced-NR.jpg | | 
-images/gallery/4x5/066-DSC07644.jpg | | 
-images/gallery/4x5/067-DSC07859.jpg | | 
-images/gallery/16x9/068-MSP04004-Edit.jpg | | 
-images/gallery/16x9/069-MSP05878-Enhanced-NR.jpg | | 
-images/gallery/16x9/070-MSP08312.jpg | | 
-images/gallery/4x5/071-DSC02041-Enhanced-NR.jpg | | 
-images/gallery/16x9/072-MSP08218.jpg | | 
-images/gallery/16x9/073-MSP02593-Enhanced-NR.jpg | | 
-images/gallery/4x5/074-DSC03504.jpg | | 
-images/gallery/4x5/075-DSC08827.jpg | | 
-images/gallery/16x9/076-MSP05267-Enhanced-NR.jpg | | 
-images/gallery/16x9/077-MSP07812-Enhanced-NR-2.jpg | | 
-images/gallery/4x5/078-MSP06948-Enhanced-NR.jpg | | 
-images/gallery/4x5/079-MSP01339.jpg | | 
-images/gallery/4x5/080-DSC06325.jpg | | 
-images/gallery/16x9/081-MSP07224.jpg | | 
-images/gallery/4x5/082-DSC06189.jpg | | 
-images/gallery/4x5/083-DSC01504-Edit-Enhanced-SR.jpg | | 
-images/gallery/4x5/084-DSC03883.jpg | | 
-images/gallery/4x5/085-MSP01934.jpg | | 
-images/gallery/4x5/086-DSC06386.jpg | | 
-images/gallery/4x5/087-DSC07590.jpg | | 
-images/gallery/4x5/088-MSP07677-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/089-MSP09058.jpg | | 
-images/gallery/4x5/090-DSC01911-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/091-MSP00459.jpg | | 
-images/gallery/4x5/092-DSC06005.jpg | | 
-images/gallery/4x5/094-DSC04950.jpg | | 
-images/gallery/4x5/095-MSP07903-Enhanced-NR.jpg | | 
-images/gallery/4x5/096-MSP04529-Enhanced-NR.jpg | | 
-images/gallery/4x5/097-MSP07778.jpg | | 
-images/gallery/4x5/098-DSC06018.jpg | | 
-images/gallery/4x5/099-DSC09582-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/16x9/100-DSC03488.jpg | | 
-images/gallery/16x9/101-MSP07196-Enhanced-NR.jpg | | 
-images/gallery/4x5/102-DSC09490.jpg | | 
-images/gallery/4x5/103-MSP07968-Enhanced-NR.jpg | | 
-images/gallery/4x5/104-DSC07328.jpg | | 
-images/gallery/4x5/105-MSP06009.jpg | | 
-images/gallery/4x5/106-DSC06735.jpg | | 
-images/gallery/4x5/107-DSC01848-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/108-MSP00037.jpg | | 
-images/gallery/4x5/109-67-viper_03.jpg | | 
-images/gallery/4x5/110-DSC06481.jpg | | 
-images/gallery/4x5/111-MSP06723.jpg | | 
-images/gallery/4x5/112-MSP05735.jpg | | 
-images/gallery/4x5/113-MSP02741-Enhanced-NR.jpg | | 
-images/gallery/4x5/114-MSP04645.jpg | | 
-images/gallery/4x5/115-MSP06832-Enhanced-NR.jpg | | 
-images/gallery/4x5/116-DSC03489.jpg | | 
-images/gallery/16x9/118-DSC04933.jpg | | 
-images/gallery/4x5/119-MSP08697.jpg | | 
-images/gallery/4x5/120-DSC09167.jpg | | 
-images/gallery/4x5/121-DSC03089-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/122-MSP05163-Enhanced-NR.jpg | | 
-images/gallery/4x5/123-MSP07056.jpg | | 
-images/gallery/4x5/124-DSC08744.jpg | | 
-images/gallery/4x5/125-f16_03.jpg | | 
-images/gallery/4x5/126-DSC00482.jpg | | 
-images/gallery/4x5/127-MSP09731.jpg | | 
-images/gallery/4x5/128-DSC07525.jpg | | 
-images/gallery/16x9/129-MSP07793.jpg | | 
-images/gallery/4x5/130-DSC03433-Enhanced-NR.jpg | | 
-images/gallery/4x5/131-MSP05906.jpg | | 
-images/gallery/4x5/132-DSC02260-Enhanced-NR.jpg | | 
-images/gallery/4x5/133-DSC04909-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/134-MSP07590-Enhanced-NR.jpg | | 
-images/gallery/4x5/135-MSP08259-Enhanced-NR.jpg | | 
-images/gallery/16x9/136-MSP03511.jpg | | 
-images/gallery/4x5/137-MSP04309.jpg | | 
-images/gallery/4x5/138-MSP08540-Enhanced-NR.jpg | | 
-images/gallery/16x9/139-MSP02819.jpg | | 
-images/gallery/16x9/140-MSP04332.jpg | | 
-images/gallery/16x9/141-MSP09320.jpg | | 
-images/gallery/4x5/142-MSP00861-Enhanced-NR.jpg | | 
-images/gallery/4x5/143-MSP08835.jpg | | 
-images/gallery/4x5/144-MSP09462-Enhanced-NR.jpg | | 
-images/gallery/4x5/145-MSP06959-Enhanced-NR.jpg | | 
-images/gallery/4x5/146-MSP05895.jpg | | 
-images/gallery/4x5/147-f16-osan.jpg | | 
-images/gallery/4x5/148-DSC04140-Enhanced-NR-Edit-SR.jpg | | 
-images/gallery/4x5/149-MSP07855-Enhanced-NR.jpg | | 
-images/gallery/4x5/150-f15-cap-day.jpg | | 
-images/gallery/4x5/151-aus-p8.jpg | | 
-images/gallery/4x5/153-MSP00845-Enhanced-NR.jpg | | 
+images/gallery/16x9/001-MSP07270.jpg |  | 4s f/9 24mm | 2025-07-19 . 24-70mm
+images/gallery/4x5/002-MSP04691.jpg |  | 1/60s f/4.5 24mm | 2026-07-22 . 24-70mm
+images/gallery/16x9/003-DSC07803.jpg |  | 1/1600s f/8 600mm | 2024-08-06 . FE 200-600mm
+images/gallery/4x5/004-DSC01244.jpg |  |  | same name in exports, different frame or crop
+images/gallery/16x9/005-MSP04550-Edit.jpg |  | 1/25s f/4.5 25mm | 2026-06-27 . 24-70mm
+images/gallery/4x5/006-MSP06061.jpg |  | 1/3200s f/9 600mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/007-DSC02651-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/gallery/4x5/008-DSC03958.jpg |  |  | export has no camera data
+images/gallery/16x9/009-MSP03154.jpg |  | 1/1600s f/8 376mm | 2026-01-23 . FE 200-600mm
+images/gallery/4x5/010-DSC06487.jpg |  |  | export has no camera data
+images/gallery/4x5/011-DSC08697.jpg |  |  | export has no camera data
+images/gallery/16x9/012-MSP07342.jpg |  | 4s f/9 24mm | 2025-07-19 . 24-70mm
+images/gallery/4x5/013-DSC03369.jpg |  | 1/100s f/3.2 70mm | 2022-06-23 . 24-70mm
+images/gallery/4x5/014-MSP03337.jpg |  | 1/3200s f/8 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/4x5/015-MSP07514.jpg |  | 1/125s f/2.8 70mm | 2026-09-05 . FE 70-200mm
+images/gallery/4x5/016-DSC08075.jpg |  |  | export has no camera data
+images/gallery/16x9/017-MSP00968-2.jpg |  | 1/20s f/2.8 200mm | 2026-05-21 . FE 70-200mm
+images/gallery/4x5/018-DSC06376.jpg |  |  | not in exports
+images/gallery/4x5/019-MSP04638.jpg |  | 1/60s f/4.5 28mm | 2026-07-22 . 24-70mm
+images/gallery/4x5/020-MSP09682-Enhanced-NR.jpg |  | 1/125s f/6.3 600mm | 2025-06-12 . FE 200-600mm
+images/gallery/16x9/021-MSP08267.jpg |  | 1/40s f/8 67mm | 2026-01-31 . 24-70mm
+images/gallery/4x5/022-DSC01805-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/gallery/4x5/023-DSC09479.jpg |  |  | export has no camera data
+images/gallery/4x5/024-MSP06484-Enhanced-NR.jpg |  | 1/2000s f/6.3 600mm | 2025-05-11 . FE 200-600mm
+images/gallery/16x9/025-DSC04222.jpg |  |  | export has no camera data
+images/gallery/4x5/026-DSC07548.jpg |  |  | not in exports
+images/gallery/4x5/027-DSC08049.jpg |  |  | export has no camera data
+images/gallery/16x9/028-DSC05217.jpg |  | 1/100s f/18 600mm | 2024-10-11 . FE 200-600mm
+images/gallery/16x9/029-MSP09455-Enhanced-NR.jpg |  | 1/60s f/4.5 42mm | 2025-03-01 . 24-70mm
+images/gallery/4x5/030-MSP00855.jpg |  | 1/3200s f/8 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/16x9/031-MSP08058.jpg |  | 1/5s f/3.5 24mm | 2025-07-26 . 24-70mm
+images/gallery/4x5/032-MSP05112-Enhanced-NR.jpg |  |  | not in exports
+images/gallery/4x5/033-DSC09146.jpg |  |  | export has no camera data
+images/gallery/4x5/034-MSP06574.jpg |  | 1/80s f/20 600mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/035-MSP03713.jpg |  | 1/200s f/2.8 70mm | 2026-06-27 . 24-70mm
+images/gallery/16x9/036-MSP07913-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2025-04-17 . FE 200-600mm
+images/gallery/4x5/037-DSC05947.jpg |  |  | export has no camera data
+images/gallery/4x5/038-DSC01345-Edit-Enhanced-SR-2.jpg |  | 15s f/16 73mm | 2024-12-29 . FE 70-200mm
+images/gallery/4x5/039-MSP00712.jpg |  | 1/30s f/10 24mm | 2025-12-05 . 24-70mm
+images/gallery/4x5/040-MSP09906.jpg |  | 1/160s f/16 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/4x5/041-DSC09447.jpg |  |  | export has no camera data
+images/gallery/4x5/042-DSC08712-2.jpg |  |  | export has no camera data
+images/gallery/16x9/043-MSP07039-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-19 . FE 200-600mm
+images/gallery/4x5/044-MSP04675-Edit.jpg |  | 1/60s f/4.5 34mm | 2026-07-22 . 24-70mm
+images/gallery/4x5/045-DSC06148.jpg |  |  | not in exports
+images/gallery/16x9/046-DSC02640-Enhanced-NR-Edit-SR.jpg |  | 1/320s f/5.6 200mm | 2023-09-09 . FE 70-200mm
+images/gallery/4x5/047-DSC09554.jpg |  |  | export has no camera data
+images/gallery/4x5/048-DSC02118-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/gallery/4x5/049-MSP09457.jpg |  | 1/1600s f/6.3 600mm | 2026-04-24 . FE 200-600mm
+images/gallery/4x5/050-MSP03866.jpg |  | 1/125s f/4.5 35mm | 2026-06-27 . 24-70mm
+images/gallery/16x9/051-MSP08259.jpg |  | 1/2s f/4.5 24mm | 2025-07-26 . 24-70mm
+images/gallery/4x5/052-MSP06375-Enhanced-NR.jpg |  | 1/2000s f/6.3 493mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/053-DSC02607-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/gallery/4x5/054-long-expo-marina-bay.jpg |  |  | export has no camera data
+images/gallery/4x5/055-DSC07508.jpg |  | 1/1600s f/8 600mm | 2024-08-06 . FE 200-600mm
+images/gallery/4x5/056-DSC07318.jpg |  |  | same name in exports, different frame or crop
+images/gallery/4x5/057-DSC03638.jpg |  |  | export has no camera data
+images/gallery/16x9/058-DSC08027-Enhanced-NR-Edit-SR.jpg |  | 1/100s f/18 400mm | 2024-12-04 . FE 200-600mm
+images/gallery/16x9/059-MSP08453.jpg |  | 1/30s f/4.5 20mm | 2026-09-05 . Viltrox 20mm
+images/gallery/4x5/060-DSC06556.jpg |  |  | export has no camera data
+images/gallery/16x9/061-MSP06544-Enhanced-NR.jpg |  | 1/1600s f/8 600mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/062-DSC01387-Edit-2.jpg |  | 15s f/14 29mm | 2024-12-29 . 24-70mm
+images/gallery/4x5/063-DSC04767.jpg |  |  | export has no camera data
+images/gallery/4x5/064-DSC09610.jpg |  |  | export has no camera data
+images/gallery/4x5/065-MSP06569-Enhanced-NR.jpg |  | 1/1600s f/8 600mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/066-DSC07644.jpg |  |  | not in exports
+images/gallery/4x5/067-DSC07859.jpg |  | 1/1600s f/8 600mm | 2024-08-06 . FE 200-600mm
+images/gallery/16x9/068-MSP04004-Edit.jpg |  | 1/25s f/4.5 28mm | 2026-06-27 . 24-70mm
+images/gallery/16x9/069-MSP05878-Enhanced-NR.jpg |  |  | not in exports
+images/gallery/16x9/070-MSP08312.jpg |  | 1/40s f/8 36mm | 2026-01-31 . 24-70mm
+images/gallery/4x5/071-DSC02041-Enhanced-NR.jpg |  | 1/250s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/gallery/16x9/072-MSP08218.jpg |  | 1/80s f/8 362mm | 2026-02-14 . FE 200-600mm
+images/gallery/16x9/073-MSP02593-Enhanced-NR.jpg |  |  | not in exports
+images/gallery/4x5/074-DSC03504.jpg |  | 1/200s f/4 60mm | 2022-06-23 . 24-70mm
+images/gallery/4x5/075-DSC08827.jpg |  |  | export has no camera data
+images/gallery/16x9/076-MSP05267-Enhanced-NR.jpg |  |  | not in exports
+images/gallery/16x9/077-MSP07812-Enhanced-NR-2.jpg |  | 1/125s f/13 326mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/078-MSP06948-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-19 . FE 200-600mm
+images/gallery/4x5/079-MSP01339.jpg |  |  | not in exports
+images/gallery/4x5/080-DSC06325.jpg |  |  | not in exports
+images/gallery/16x9/081-MSP07224.jpg |  | 1/3200s f/9 200mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/082-DSC06189.jpg |  |  | export has no camera data
+images/gallery/4x5/083-DSC01504-Edit-Enhanced-SR.jpg |  | 1/1600s f/7.1 600mm | 2024-12-30 . FE 200-600mm
+images/gallery/4x5/084-DSC03883.jpg |  |  | export has no camera data
+images/gallery/4x5/085-MSP01934.jpg |  | 1/80s f/22 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/4x5/086-DSC06386.jpg |  |  | not in exports
+images/gallery/4x5/087-DSC07590.jpg |  |  | export has no camera data
+images/gallery/4x5/088-MSP07677-Enhanced-NR-Edit-SR.jpg |  | 1/2500s f/8 600mm | 2025-07-26 . FE 200-600mm
+images/gallery/4x5/089-MSP09058.jpg |  | 1/60s f/4.5 24mm | 2025-03-01 . 24-70mm
+images/gallery/4x5/090-DSC01911-Enhanced-NR-Edit-SR.jpg |  | 1/1000s f/8 200mm | 2024-12-30 . FE 200-600mm
+images/gallery/4x5/091-MSP00459.jpg |  | 1/3200s f/8 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/4x5/092-DSC06005.jpg |  |  | same name in exports, different frame or crop
+images/gallery/4x5/094-DSC04950.jpg |  |  | export has no camera data
+images/gallery/4x5/095-MSP07903-Enhanced-NR.jpg |  | 1/1250s f/8 600mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/096-MSP04529-Enhanced-NR.jpg |  |  | not in exports
+images/gallery/4x5/097-MSP07778.jpg |  | 1/3200s f/9 200mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/098-DSC06018.jpg |  |  | not in exports
+images/gallery/4x5/099-DSC09582-Enhanced-NR-Edit-SR.jpg |  | 1/2500s f/7.1 422mm | 2024-12-10 . FE 200-600mm
+images/gallery/16x9/100-DSC03488.jpg |  |  | export has no camera data
+images/gallery/16x9/101-MSP07196-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-19 . FE 200-600mm
+images/gallery/4x5/102-DSC09490.jpg |  |  | export has no camera data
+images/gallery/4x5/103-MSP07968-Enhanced-NR.jpg |  | 1/1250s f/8 391mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/104-DSC07328.jpg |  |  | not in exports
+images/gallery/4x5/105-MSP06009.jpg |  | 1/3200s f/9 600mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/106-DSC06735.jpg |  |  | export has no camera data
+images/gallery/4x5/107-DSC01848-Enhanced-NR-Edit-SR.jpg |  | 1/1000s f/8 600mm | 2024-12-30 . FE 200-600mm
+images/gallery/4x5/108-MSP00037.jpg |  | 1/40s f/2.8 59mm | 2026-04-26 . 24-70mm
+images/gallery/4x5/109-67-viper_03.jpg |  |  | export has no camera data
+images/gallery/4x5/110-DSC06481.jpg |  |  | export has no camera data
+images/gallery/4x5/111-MSP06723.jpg |  | 1/80s f/20 582mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/112-MSP05735.jpg |  | 1/25s f/22 35mm | 2026-08-30 . 24-70mm
+images/gallery/4x5/113-MSP02741-Enhanced-NR.jpg |  | 1/30s f/2.8 200mm | 2025-04-07 . FE 70-200mm
+images/gallery/4x5/114-MSP04645.jpg |  | 1/60s f/4.5 48mm | 2026-07-22 . 24-70mm
+images/gallery/4x5/115-MSP06832-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-19 . FE 200-600mm
+images/gallery/4x5/116-DSC03489.jpg |  | 1/20s f/5.6 70mm | 2022-06-23 . 24-70mm
+images/gallery/16x9/118-DSC04933.jpg |  |  | export has no camera data
+images/gallery/4x5/119-MSP08697.jpg |  | 1/3200s f/8 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/4x5/120-DSC09167.jpg |  |  | export has no camera data
+images/gallery/4x5/121-DSC03089-Enhanced-NR-Edit-SR.jpg |  | 1/2000s f/6.3 600mm | 2025-01-03 . FE 200-600mm
+images/gallery/4x5/122-MSP05163-Enhanced-NR.jpg |  |  | not in exports
+images/gallery/4x5/123-MSP07056.jpg |  | 1/80s f/20 600mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/124-DSC08744.jpg |  |  | export has no camera data
+images/gallery/4x5/125-f16_03.jpg |  |  | export has no camera data
+images/gallery/4x5/126-DSC00482.jpg |  |  | not in exports
+images/gallery/4x5/127-MSP09731.jpg |  | 1/160s f/16 600mm | 2026-02-01 . FE 200-600mm
+images/gallery/4x5/128-DSC07525.jpg |  |  | export has no camera data
+images/gallery/16x9/129-MSP07793.jpg |  | 1/3200s f/9 200mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/130-DSC03433-Enhanced-NR.jpg |  | 1/2000s f/6.3 600mm | 2025-01-03 . FE 200-600mm
+images/gallery/4x5/131-MSP05906.jpg |  | 1/3200s f/9 600mm | 2026-02-08 . FE 200-600mm
+images/gallery/4x5/132-DSC02260-Enhanced-NR.jpg |  | 1/320s f/5.6 295mm | 2024-09-20 . FE 200-600mm
+images/gallery/4x5/133-DSC04909-Enhanced-NR-Edit-SR.jpg |  | 1/2500s f/6.3 600mm | 2025-01-08 . FE 200-600mm
+images/gallery/4x5/134-MSP07590-Enhanced-NR.jpg |  | 1/4000s f/8 347mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/135-MSP08259-Enhanced-NR.jpg |  | 1/1000s f/2.8 200mm | 2025-04-17 . FE 70-200mm
+images/gallery/16x9/136-MSP03511.jpg |  | 1/20s f/2.8 154mm | 2026-06-23 . FE 70-200mm
+images/gallery/4x5/137-MSP04309.jpg |  | 1/3200s f/8 600mm | 2026-01-30 . FE 200-600mm
+images/gallery/4x5/138-MSP08540-Enhanced-NR.jpg |  | 1/3200s f/8 582mm | 2025-05-12 . FE 200-600mm
+images/gallery/16x9/139-MSP02819.jpg |  | 1/40s f/2.8 200mm | 2026-05-30 . FE 70-200mm
+images/gallery/16x9/140-MSP04332.jpg |  | 1/3200s f/8 600mm | 2026-01-30 . FE 200-600mm
+images/gallery/16x9/141-MSP09320.jpg |  | 1/40s f/2.8 28mm | 2026-04-19 . 24-70mm
+images/gallery/4x5/142-MSP00861-Enhanced-NR.jpg |  | 1/2000s f/8 600mm | 2025-07-05 . FE 200-600mm
+images/gallery/4x5/143-MSP08835.jpg |  | 1/125s f/14 600mm | 2025-05-16 . FE 200-600mm
+images/gallery/4x5/144-MSP09462-Enhanced-NR.jpg |  | 1/1600s f/8 376mm | 2025-04-19 . FE 200-600mm
+images/gallery/4x5/145-MSP06959-Enhanced-NR.jpg |  | 1/1600s f/8 365mm | 2025-05-11 . FE 200-600mm
+images/gallery/4x5/146-MSP05895.jpg |  | 1/50s f/2.8 200mm | 2025-10-13 . FE 70-200mm
+images/gallery/4x5/147-f16-osan.jpg |  |  | export has no camera data
+images/gallery/4x5/148-DSC04140-Enhanced-NR-Edit-SR.jpg |  | 1/2000s f/6.3 600mm | 2025-01-03 . FE 200-600mm
+images/gallery/4x5/149-MSP07855-Enhanced-NR.jpg |  | 1/1250s f/6.3 600mm | 2025-04-17 . FE 200-600mm
+images/gallery/4x5/150-f15-cap-day.jpg |  |  | export has no camera data
+images/gallery/4x5/151-aus-p8.jpg |  |  | export has no camera data
+images/gallery/4x5/153-MSP00845-Enhanced-NR.jpg |  | 1/2000s f/8 344mm | 2025-07-05 . FE 200-600mm

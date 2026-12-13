@@ -2,5 +2,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 _scripts/.optimized.json
+_scripts/caption-hints.txt
 _archive/
 *.tmp
