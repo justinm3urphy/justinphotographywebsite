@@ -135,6 +135,47 @@ TO ADD A WHOLE NEW PROJECT
      If you forget step 2, the script tells you exactly which
      folder has no page yet.
 
+TO CAPTION PHOTOS  (the line under a photo in the viewer)
+  Open  captions.txt  (double-click, opens in Notepad). Every photo on
+  the site is listed, one per line:
+
+       images/projects/f1/4x5/DSC00901.jpg | Marina Bay, Saturday night | 1/30s f/4 200mm
+
+  Type a caption after the first | and, if you like, the camera
+  settings after the second. Both are optional. The caption also
+  becomes the photo's alt text, which is what Google Images reads -
+  so "Lotus Emira, Sentosa" is worth far more than nothing. Leave the
+  path alone. Run UPDATE WEBSITE.bat; new photos are added to the list
+  for you each time it runs.
+
+  The viewer always shows "album . 07 / 43" under the photo even
+  without captions.
+
+THE "TRUSTED BY" ROWS  (home page)
+  Each client is a row: logo, name, a one-line note, and a photo from
+  the shoot that appears when the mouse is over the row. Names and
+  notes are in content.txt under [clients.*]; a blank note shows the
+  name only. Logos live in images\main_page\clients\<name>.png.
+  To add the photo to a row, open index.html, find the row, and copy
+  the <span class="client-frame"> from the Lotus row, pointing it at a
+  thumbnail (a path with \thumbs\ in it). Rows with a photo are links
+  to the album; rows without are plain.
+
+THE ALBUM LIST UNDER YOUR NAME  (home page)
+  Built from the project folders, so a new project appears by itself.
+  On a computer, hovering an album swaps the big photo behind your
+  name for one of that album's covers (from the cover\ folder).
+
+THE "ENQUIRE" BOX AT THE END OF EVERY ALBUM
+  Wording is in content.txt under [site.cta_lead] and [site.cta_button].
+  The "Next: ..." button cycles through the albums automatically.
+
+GALLERY: INDEX OR LIGHT TABLE
+  On a computer the gallery has a switch above the photos. "Light
+  table" scatters the same photos like prints on a table; drag them
+  about with the mouse, click one to open it. Phones only get the
+  index. Nothing to maintain - it uses the same photos.
+
 
 ===============================================================
  C. PUBLISHING TO GITHUB  (making it go live)

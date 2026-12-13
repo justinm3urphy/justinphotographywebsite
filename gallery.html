@@ -43,6 +43,14 @@
 
     <!-- Masonry Grid -->
     <section class="container" style="padding-top: 2vh; padding-bottom: 10vh;">
+        <!-- Index / light table switch (script.js 'light-table'). Hidden on phones. -->
+        <div class="gallery-tools reveal">
+            <div class="view-toggle" role="group" aria-label="Gallery view">
+                <button type="button" class="view-btn is-active" data-view="index" aria-pressed="true">Index</button>
+                <button type="button" class="view-btn" data-view="table" aria-pressed="false">Light table</button>
+            </div>
+            <p class="view-hint" aria-live="polite"></p>
+        </div>
         <div class="gallery-masonry">
             <div class="gallery-photo reveal" style="--r: 1.25"><img src="images/gallery/16x9/thumbs/001-MSP07270.jpg" data-full="images/gallery/16x9/001-MSP07270.jpg" alt="gallery" fetchpriority="high" decoding="async" width="600" height="480"></div>
             <div class="gallery-photo reveal" style="--r: 0.8"><img src="images/gallery/4x5/thumbs/002-MSP04691.jpg" data-full="images/gallery/4x5/002-MSP04691.jpg" alt="gallery" decoding="async" width="480" height="600"></div>

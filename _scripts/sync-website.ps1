@@ -106,6 +106,87 @@ function Get-CoverRotator() {
     return '<script>document.querySelectorAll("[data-covers]").forEach(function(i){var l=i.dataset.covers.split("|");i.src=l[Math.floor(Math.random()*l.length)]})</script>'
 }
 
+function Get-ProjectTitle($p) {
+    if ($p -eq "f1") { return "Formula 1" }
+    return ($p -replace "_", " ")
+}
+
+# ---------------------------------------------------------------------------
+# Captions. captions.txt in the site root, one photo per line:
+#     images/projects/f1/4x5/DSC00901.jpg | Marina Bay, Saturday night | 1/30s f/4 200mm
+# The caption becomes the photo's alt text and shows under it in the viewer;
+# the settings (third column) show beside it. Both optional. Every photo the
+# grids use is appended to the file at the end of the build if it isn't
+# listed yet, so the file is always a complete list to fill in.
+# ---------------------------------------------------------------------------
+$script:Captions = @{}
+$script:CaptionOrder = New-Object System.Collections.ArrayList
+if (Test-Path "captions.txt") {
+    foreach ($line in (Get-Content "captions.txt" -Encoding UTF8)) {
+        if ($line -match '^\s*(#|$)') { continue }
+        $parts = $line -split '\|'
+        $path = $parts[0].Trim().Replace('\', '/')
+        if ($path -eq '') { continue }
+        $cap  = if ($parts.Count -gt 1) { $parts[1].Trim() } else { '' }
+        $meta = if ($parts.Count -gt 2) { $parts[2].Trim() } else { '' }
+        $script:Captions[$path] = @{ caption = $cap; meta = $meta }
+    }
+}
+function Esc-Attr($s) {
+    return $s.Replace('&', '&amp;').Replace('"', '&quot;').Replace('<', '&lt;').Replace('>', '&gt;')
+}
+# alt="..." for a grid photo, plus data-caption / data-meta when captions.txt has them.
+function Get-CaptionAttrs($full, $fallbackAlt) {
+    [void]$script:CaptionOrder.Add($full)
+    $alt = $fallbackAlt
+    $extra = ""
+    if ($script:Captions.ContainsKey($full)) {
+        $c = $script:Captions[$full]
+        if ($c.caption -ne '') { $alt = $c.caption; $extra += " data-caption=`"$(Esc-Attr $c.caption)`"" }
+        if ($c.meta -ne '')    { $extra += " data-meta=`"$(Esc-Attr $c.meta)`"" }
+    }
+    return " alt=`"$(Esc-Attr $alt)`"$extra"
+}
+function Sync-CaptionsFile {
+    $lines = @()
+    if (Test-Path "captions.txt") {
+        $lines = @(Get-Content "captions.txt" -Encoding UTF8)
+    } else {
+        $lines = @(
+            "# ============================================================",
+            "#  PHOTO CAPTIONS",
+            "# ============================================================",
+            "#",
+            "#  One photo per line:   path | caption | settings",
+            "#",
+            "#    caption   shows under the photo in the viewer and becomes its",
+            "#              alt text (what Google and screen readers see).",
+            "#              'Marina Bay, Singapore GP 2026' beats 'f1 detail'.",
+            "#    settings  optional, shows beside it:  1/30s f/4 200mm",
+            "#",
+            "#  Both can be left blank. Keep the path as it is. Lines starting",
+            "#  with # are notes. New photos are added here by UPDATE WEBSITE.bat.",
+            "# ============================================================"
+        )
+    }
+    $existing = @{}
+    foreach ($l in $lines) {
+        if ($l -match '^\s*([^#|][^|]*)\|') { $existing[$matches[1].Trim().Replace('\', '/')] = $true }
+        elseif ($l -match '^\s*([^#|]\S*)\s*$') { $existing[$matches[1].Trim().Replace('\', '/')] = $true }
+    }
+    $new = @($script:CaptionOrder | Select-Object -Unique | Where-Object { -not $existing.ContainsKey($_) })
+    if ($new.Count -eq 0) { return }
+    $group = ""
+    foreach ($p in $new) {
+        $g = ($p -split '/')[2]   # images/projects/<album>/... or images/gallery/...
+        if ($g -eq 'gallery' -or $p -like 'images/gallery/*') { $g = 'gallery' }
+        if ($g -ne $group) { $group = $g; $lines += ""; $lines += "# --- $group ---" }
+        $lines += "$p | | "
+    }
+    Set-Content "captions.txt" -Value ($lines -join "`r`n") -Encoding UTF8
+    Write-Host "captions.txt: $($new.Count) photo(s) added - open it to write captions."
+}
+
 function Write-Page($Path,$Text) {
     # Trim every trailing newline, then add back exactly one.
     # Set-Content used to append a newline on top of the one already there,
@@ -186,19 +267,25 @@ foreach ($p in $projects) {
                 foreach ($img in $imgs) {
                     $full  = "images/projects/$p/$fmt/" + $img.Name
                     $thumb = if (Test-Path "images\projects\$p\$fmt\thumbs\$($img.Name)") { "images/projects/$p/$fmt/thumbs/" + $img.Name } else { $full }
-                    $htmlStr += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`" alt=`"$p detail`"$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
+                    $htmlStr += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`"$(Get-CaptionAttrs $full "$p detail")$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
                     $n++
                 }
             }
         }
-        
+
         $pattern = "(?s)<div class=`"gallery-masonry`">.*?</div>\s*</section>"
         if ($htmlStr -eq "") {
             $htmlStr = "            <!-- No images uploaded here yet -->`r`n"
         }
         $replacement = "<div class=`"gallery-masonry`">`r`n$htmlStr        </div>`r`n    </section>"
         $content = $content -replace $pattern, $replacement
-        
+
+        # --- "Next album" link in the enquire box: the albums cycle in folder order ---
+        $idx = [array]::IndexOf($projects, $p)
+        $nextP = $projects[($idx + 1) % $projects.Count]
+        $nextTitle = (Get-ProjectTitle $nextP).ToLower()
+        $content = $content -replace '<a href="[^"]*" class="btn btn-ghost album-cta-next">.*?</a>', ('<a href="project-' + $nextP + '.html" class="btn btn-ghost album-cta-next">Next: <span>' + $nextTitle + '</span> &rarr;</a>')
+
         Write-Page $file $content
     }
 }
@@ -343,7 +430,7 @@ foreach ($img in ($galleryFiles | Sort-Object Name)) {
     $fmt   = $img.Directory.Name
     $full  = "images/gallery/$fmt/" + $img.Name
     $thumb = if (Test-Path "images\gallery\$fmt\thumbs\$($img.Name)") { "images/gallery/$fmt/thumbs/" + $img.Name } else { $full }
-    $htmlStrGallery += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`" alt=`"gallery`"$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
+    $htmlStrGallery += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`"$(Get-CaptionAttrs $full "gallery")$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
     $n++
 }
 
@@ -383,6 +470,30 @@ if (Test-Path "index.html") {
         }
     }
     
+    # Hero index: one entry per album, with a cover photo (the 2000 px
+    # original - it fills the viewport on hover) for the crossfade. Falls
+    # back to the banner; with neither, the entry is a plain link.
+    $heroIndex = ""
+    for ($i = 0; $i -lt $projects.Count; $i++) {
+        $p = $projects[$i]
+        $frame = $null
+        foreach ($sub in @("cover", "banner")) {
+            if (Test-Path "images\projects\$p\$sub") {
+                $files = @(Get-ChildItem -Path "images\projects\$p\$sub" -File | Where-Object { $_.Extension -match "\.(jpg|jpeg|png|webp)$" })
+                if ($files.Count -gt 0) { $frame = "images/projects/$p/$sub/" + ($files | Get-Random).Name; break }
+            }
+        }
+        $frameAttr = if ($frame) { " data-frame=`"$frame`"" } else { "" }
+        $num = "{0:00}" -f ($i + 1)
+        $heroIndex += "                <li><a href=`"project-$p.html`"$frameAttr><span class=`"hero-index-n`">$num</span>$((Get-ProjectTitle $p).ToLower())</a></li>`r`n"
+    }
+    $heroPattern = '(?s)<ol class="hero-index"[^>]*>.*?</ol>'
+    if ($indexContent -match $heroPattern) {
+        $indexContent = $indexContent -replace $heroPattern, "<ol class=`"hero-index`" aria-label=`"Albums`">`r`n$heroIndex            </ol>"
+    } else {
+        Write-Host "WARNING: could not find <ol class=`"hero-index`"> in index.html - album list not refreshed." -ForegroundColor Yellow
+    }
+
     # Selected Works Dynamic Generation
     # Never ask for more projects than exist - Get-Random -Count 5 with fewer
     # than 5 projects returned a short list, and the loop below then emitted
@@ -480,6 +591,8 @@ if (Test-Path $fileMeet) {
         }
     }
 }
+
+Sync-CaptionsFile
 
 Write-Host "Sync Complete! All HTML files updated."
 

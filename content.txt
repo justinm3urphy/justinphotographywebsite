@@ -32,6 +32,48 @@ justintangapple@gmail.com
 [site.built_with]
 Built with Google Antigravity
 
+# The "enquire" box at the end of every project album
+[site.cta_lead]
+Have a shoot like this in mind?
+
+[site.cta_button]
+Enquire about a shoot
+
+
+# ------------------------------------------------------------
+#  CLIENTS  (the "trusted by" rows on index.html)
+#  A note is one line about what you shot for them. Leave it blank
+#  to show the name only. The photo beside a row is set in index.html.
+# ------------------------------------------------------------
+
+[clients.lotus.name]
+Lotus
+
+[clients.lotus.note]
+Emira and Exige, on the road and in the garage
+
+[clients.sundays-spirits.name]
+Sundays Spirits
+
+[clients.sundays-spirits.note]
+The whisky, behind the bar
+
+[clients.park-bench-deli.name]
+Park Bench Deli
+
+[clients.park-bench-deli.note]
+
+[clients.isaac-thread.name]
+Isaac Thread
+
+[clients.isaac-thread.note]
+
+[clients.naga.name]
+Naga
+
+[clients.naga.note]
+
+
 
 # ------------------------------------------------------------
 #  HOME PAGE  (index.html)

@@ -23,7 +23,8 @@ $htmlFiles = Get-ChildItem -Filter "*.html" | Select-Object -ExpandProperty Name
 
 # Friendly section headings for content.txt, in display order
 $groups = [ordered]@{
-    "SITE-WIDE  (appears in the footer of every page)" = @("site.footer_tagline","site.email","site.copyright","site.built_with")
+    "SITE-WIDE  (appears in the footer of every page)" = @("site.footer_tagline","site.email","site.copyright","site.built_with","site.cta_lead","site.cta_button")
+    "CLIENTS  (the trusted-by rows on index.html)"     = @("clients.lotus.name","clients.lotus.note","clients.sundays-spirits.name","clients.sundays-spirits.note","clients.park-bench-deli.name","clients.park-bench-deli.note","clients.isaac-thread.name","clients.isaac-thread.note","clients.naga.name","clients.naga.note")
     "HOME PAGE  (index.html)"                          = @("home.title","home.subtitle","home.about_heading","home.about_body","home.based_in","home.specialties","home.available","home.works_heading")
     "MEET ME PAGE  (meetme.html)"                      = @("meetme.title","meetme.tagline","meetme.body","meetme.location")
     "GEAR  (the what-i-shoot-with section on meetme.html)" = @("gear.heading","gear.intro","gear.sigma-24-70.name","gear.sigma-24-70.note","gear.sony-70-200.name","gear.sony-70-200.note","gear.sony-200-600.name","gear.sony-200-600.note","gear.sony-a1.name","gear.sony-a1.note")

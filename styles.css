@@ -23,6 +23,8 @@
     --accent: #222222;
     --border-light: rgba(255, 255, 255, 0.1);
     --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Telemetry type: captions, the hero index, the view toggle. System mono, no file to load. */
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -1278,12 +1280,497 @@ footer {
 }
 
 /* ============================================================
+   HERO INDEX (home)
+   The album list under the hero copy. On a fine pointer, hovering or
+   focusing an entry crossfades the hero frame to that album's cover
+   (script.js 'hero-index'); the frame is fetched on first hover, never
+   at load, so the LCP image is untouched. On touch it is a plain list.
+   ============================================================ */
+.hero-index {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin-top: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-index a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6em;
+    padding: 0.5rem 0; /* 36 px targets */
+    color: rgba(255, 255, 255, 0.85);
+    transition: opacity 150ms ease, color 150ms ease;
+}
+
+.hero-index-n {
+    color: var(--text-secondary);
+    font-size: 0.6875rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* The hovered entry stays bright; the rest step back. */
+    .hero-index.is-hot a:not(.is-hot) {
+        opacity: 0.4;
+    }
+
+    .hero-index a:hover,
+    .hero-index a.is-hot {
+        opacity: 1;
+        color: var(--text-primary);
+    }
+}
+
+/* Two spare layers over the base hero frame. Whichever holds the hovered
+   album's cover fades in; both fade out on leave. Crossfade, so two
+   frames overlap for 350 ms - acceptable because the base is darkened
+   by ::after and the type sits above both. */
+.hero-image-alt {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 350ms ease;
+}
+
+.hero-image-alt.is-on {
+    opacity: 1;
+}
+
+/* ============================================================
+   CLIENT ROWS (home, "trusted by")
+   One row per client: logo, name, a one-line note, and a frame from
+   the shoot that appears on hover (desktop) or sits beside the row
+   (touch). The whole row links to the album. Rows without a frame or
+   note simply don't show one.
+   ============================================================ */
+.client-rows {
+    list-style: none;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.client-row {
+    border-bottom: 1px solid var(--border-light);
+}
+
+.client-link {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 0;
+    color: var(--text-primary);
+    transition: transform 100ms ease-out;
+}
+
+a.client-link:active {
+    transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.client-link:hover {
+        opacity: 1; /* the generic a:hover dims; rows reveal instead */
+    }
+}
+
+.client-row .client-logo {
+    width: 4rem;
+    height: 4rem;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.25rem;
+}
+
+.client-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.client-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.client-note {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+}
+
+.client-note:empty {
+    display: none;
+}
+
+.client-frame {
+    width: 7.5rem;
+    aspect-ratio: 4 / 5;
+    border-radius: 3px;
+    overflow: hidden;
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+}
+
+.client-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.client-arrow {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    transition: color 150ms ease, translate 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* Hidden until hover: it slides up 8 px as it fades in, out the same way. */
+    .client-frame {
+        opacity: 0;
+        translate: 0 8px;
+    }
+
+    a.client-link:hover .client-frame,
+    a.client-link:focus-visible .client-frame {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    a.client-link:hover .client-arrow,
+    a.client-link:focus-visible .client-arrow {
+        color: var(--text-primary);
+        translate: 4px 0;
+    }
+}
+
+/* ============================================================
+   ALBUM CTA (end of every project page)
+   ============================================================ */
+.album-cta {
+    padding-top: 4rem;
+    padding-bottom: 6rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 3rem;
+}
+
+.album-cta-lead {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 18ch;
+}
+
+.album-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    border: 1px solid var(--text-primary);
+    transition: transform 100ms ease-out, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-ghost {
+    color: var(--text-primary);
+    border-color: var(--border-light);
+}
+
+.btn-ghost span {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+        opacity: 1;
+    }
+
+    .btn-primary:hover {
+        background: #e6e6e6;
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--text-primary);
+    }
+}
+
+/* ============================================================
+   GALLERY VIEW TOGGLE + LIGHT TABLE
+   Index = the justified rows above. Light table = the same tiles
+   scattered like prints on a table (script.js 'light-table' positions
+   them with transforms and fixes the canvas height, so nothing below
+   moves). Mouse/pen can drag a print; a click still opens the lightbox.
+   Phone widths keep the index only.
+   ============================================================ */
+.gallery-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.view-toggle {
+    display: inline-flex;
+    padding: 0.2rem;
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+}
+
+.view-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--text-secondary);
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease, transform 100ms ease-out;
+}
+
+.view-btn:active {
+    transform: scale(0.97);
+}
+
+.view-btn.is-active {
+    color: var(--bg-primary);
+    background: var(--text-primary);
+}
+
+.view-hint {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.view-hint:empty {
+    display: none;
+}
+
+/* Fade the canvas across a view change rather than letting it snap. */
+.gallery-masonry {
+    transition: opacity 150ms ease;
+}
+
+.gallery-masonry.is-switching {
+    opacity: 0;
+}
+
+.gallery-masonry.is-table {
+    display: block;
+    position: relative;
+    /* height is set inline by the script */
+}
+
+.gallery-masonry.is-table::after {
+    content: none;
+}
+
+.gallery-masonry.is-table .gallery-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    flex: none;
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.45);
+    border: 6px solid #f4f2ee; /* the print's white border */
+    background: #f4f2ee;
+    cursor: grab;
+    will-change: transform;
+    transition: box-shadow 200ms ease, translate 350ms var(--ease-out), opacity 350ms var(--ease-out);
+}
+
+.gallery-masonry.is-table .gallery-photo img {
+    aspect-ratio: auto;
+    border-radius: 0;
+    pointer-events: none;     /* the print is the drag target, not its image */
+    -webkit-user-drag: none;  /* no native image drag-and-drop */
+    user-select: none;
+}
+
+.gallery-masonry.is-table .gallery-photo.is-grabbed {
+    cursor: grabbing;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 28px 60px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-masonry.is-table .gallery-photo:active {
+    transform: none; /* the press scale is inside the drag transform */
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gallery-masonry.is-table .gallery-photo:hover img {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ============================================================
+   LIGHTBOX CAPTION
+   Mono strip under the photo: "album . 07 / 43", then the caption and
+   settings from captions.txt when they exist.
+   ============================================================ */
+.lightbox-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1rem 5rem calc(1rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity 250ms var(--ease-out), translate 250ms var(--ease-out);
+}
+
+.lightbox.active .lightbox-caption {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.lightbox-caption span:empty {
+    display: none;
+}
+
+.lightbox-caption-index {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.lightbox img {
+    max-height: calc(95svh - 3rem); /* room for the caption strip */
+}
+
+/* ============================================================
+   RESPONSIVE additions for the sections above
+   ============================================================ */
+@media (max-width: 768px) {
+    .hero-index {
+        gap: 0 1.25rem;
+        margin-top: 2rem;
+    }
+
+    .gallery-tools {
+        display: none; /* index only on phones */
+    }
+
+    .client-link {
+        grid-template-columns: 3rem 1fr auto;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+
+    .client-row .client-logo {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .client-frame {
+        width: 4.5rem;
+    }
+
+    .client-arrow {
+        display: none;
+    }
+
+    .client-name {
+        font-size: 1.0625rem;
+    }
+
+    .client-note {
+        font-size: 0.875rem;
+    }
+
+    .album-cta {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .album-cta-actions {
+        width: 100%;
+    }
+
+    .btn {
+        padding: 0.85rem 1.25rem;
+    }
+
+    .lightbox-caption {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        font-size: 0.6875rem;
+    }
+}
+
+/* ============================================================
    REDUCED MOTION
    Fewer and gentler, not zero: opacity changes stay, movement goes.
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .hero-image-alt,
+    .client-frame,
+    .client-arrow,
+    .lightbox-caption,
+    .gallery-masonry.is-table .gallery-photo {
+        transition-duration: 1ms;
+    }
+
+    .client-frame,
+    .client-arrow,
+    .lightbox-caption,
+    a.client-link:hover .client-arrow {
+        translate: none;
     }
 
     .reveal {

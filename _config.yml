@@ -6,6 +6,8 @@ exclude:
   - "README - START HERE.txt"
   - "README.md"
   - "content.txt"
+  - "captions.txt"
+  - "PREVIEW.bat"
   - "UPDATE WEBSITE.bat"
   - "_scripts"
   - "_archive"

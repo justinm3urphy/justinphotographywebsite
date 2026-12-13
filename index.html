@@ -39,9 +39,22 @@
         <div class="hero-content reveal">
             <h1 class="huge-text"><!--T:home.title-->justin tang<!--/T--></h1>
             <p class="hero-subtitle"><!--T:home.subtitle-->I photograph cars, aircraft, live music and food. Based in Singapore, open for commissions.<!--/T--></p>
+            <!-- The build (sync-website.ps1, step 4) regenerates this list from images\projects:
+                 one entry per album, data-frame = a cover photo the hero crossfades to on hover. -->
+            <ol class="hero-index" aria-label="Albums">
+                <li><a href="project-automotive.html" data-frame="images/projects/automotive/cover/MSP09455-Enhanced-NR.jpg"><span class="hero-index-n">01</span>automotive</a></li>
+                <li><a href="project-aviation.html" data-frame="images/projects/aviation/cover/MSP06061.jpg"><span class="hero-index-n">02</span>aviation</a></li>
+                <li><a href="project-commission.html" data-frame="images/projects/commission/cover/DSC00355.jpg"><span class="hero-index-n">03</span>commission</a></li>
+                <li><a href="project-concerts.html" data-frame="images/projects/concerts/cover/DSC01805-Enhanced-NR.jpg"><span class="hero-index-n">04</span>concerts</a></li>
+                <li><a href="project-f1.html" data-frame="images/projects/f1/cover/DSC04245.jpg"><span class="hero-index-n">05</span>formula 1</a></li>
+                <li><a href="project-food.html" data-frame="images/projects/food/cover/DSC07548.jpg"><span class="hero-index-n">06</span>food</a></li>
+            </ol>
         </div>
         <div class="hero-image-wrapper">
-            <img src="images/main_page/background/MSP07812-Enhanced-NR-3.jpg" alt="Justin Tang Photography" class="hero-image" id="hero-img" fetchpriority="high" decoding="async">
+            <img src="images/main_page/background/DSC01365-Edit-Enhanced-SR.jpg" alt="Justin Tang Photography" class="hero-image" id="hero-img" fetchpriority="high" decoding="async">
+            <!-- Two spare layers for the hover crossfade (script.js 'hero-index'); no src until hovered. -->
+            <img class="hero-image hero-image-alt" alt="" aria-hidden="true" decoding="async">
+            <img class="hero-image hero-image-alt" alt="" aria-hidden="true" decoding="async">
         </div>
     </section>
 
@@ -89,10 +102,24 @@
     <section class="container">
         <h2 class="section-title reveal"><!--T:home.works_heading-->selected works<!--/T--></h2>
         <div class="bento-grid">
-            <a href="project-f1.html" class="bento-item reveal">
-                <img src="images/projects/f1/cover/thumbs/DSC04222.jpg" data-covers="images/projects/f1/cover/thumbs/DSC02607-Enhanced-NR.jpg|images/projects/f1/cover/thumbs/DSC02651-Enhanced-NR.jpg|images/projects/f1/cover/thumbs/DSC04222.jpg|images/projects/f1/cover/thumbs/DSC04245.jpg" alt="Formula 1" loading="lazy">
+            <a href="project-concerts.html" class="bento-item reveal">
+                <img src="images/projects/concerts/cover/thumbs/DSC06487.jpg" data-covers="images/projects/concerts/cover/thumbs/DSC01805-Enhanced-NR.jpg|images/projects/concerts/cover/thumbs/DSC05947.jpg|images/projects/concerts/cover/thumbs/DSC06487.jpg" alt="Concerts" loading="lazy">
                 <div class="work-caption">
-                    <h3>Formula 1</h3>
+                    <h3>Concerts</h3>
+                    <span>View Project &rarr;</span>
+                </div>
+            </a>
+            <a href="project-aviation.html" class="bento-item reveal">
+                <img src="images/projects/aviation/cover/thumbs/DSC07803.jpg" data-covers="images/projects/aviation/cover/thumbs/DSC05217.jpg|images/projects/aviation/cover/thumbs/DSC07803.jpg|images/projects/aviation/cover/thumbs/MSP03154.jpg|images/projects/aviation/cover/thumbs/MSP03337.jpg|images/projects/aviation/cover/thumbs/MSP06061.jpg" alt="Aviation" loading="lazy">
+                <div class="work-caption">
+                    <h3>Aviation</h3>
+                    <span>View Project &rarr;</span>
+                </div>
+            </a>
+            <a href="project-food.html" class="bento-item reveal">
+                <img src="images/projects/food/cover/thumbs/DSC03369.jpg" data-covers="images/projects/food/cover/thumbs/DSC01244.jpg|images/projects/food/cover/thumbs/DSC03369.jpg|images/projects/food/cover/thumbs/DSC06376.jpg|images/projects/food/cover/thumbs/DSC07548.jpg" alt="Food" loading="lazy">
+                <div class="work-caption">
+                    <h3>Food</h3>
                     <span>View Project &rarr;</span>
                 </div>
             </a>
@@ -103,24 +130,10 @@
                     <span>View Project &rarr;</span>
                 </div>
             </a>
-            <a href="project-automotive.html" class="bento-item reveal">
-                <img src="images/projects/automotive/cover/thumbs/MSP07514.jpg" data-covers="images/projects/automotive/cover/thumbs/MSP04550-Edit.jpg|images/projects/automotive/cover/thumbs/MSP04691.jpg|images/projects/automotive/cover/thumbs/MSP07514.jpg|images/projects/automotive/cover/thumbs/MSP09058.jpg|images/projects/automotive/cover/thumbs/MSP09455-Enhanced-NR.jpg" alt="Automotive" loading="lazy">
+            <a href="project-f1.html" class="bento-item reveal">
+                <img src="images/projects/f1/cover/thumbs/DSC02651-Enhanced-NR.jpg" data-covers="images/projects/f1/cover/thumbs/DSC02607-Enhanced-NR.jpg|images/projects/f1/cover/thumbs/DSC02651-Enhanced-NR.jpg|images/projects/f1/cover/thumbs/DSC04222.jpg|images/projects/f1/cover/thumbs/DSC04245.jpg" alt="Formula 1" loading="lazy">
                 <div class="work-caption">
-                    <h3>Automotive</h3>
-                    <span>View Project &rarr;</span>
-                </div>
-            </a>
-            <a href="project-food.html" class="bento-item reveal">
-                <img src="images/projects/food/cover/thumbs/DSC07548.jpg" data-covers="images/projects/food/cover/thumbs/DSC01244.jpg|images/projects/food/cover/thumbs/DSC03369.jpg|images/projects/food/cover/thumbs/DSC06376.jpg|images/projects/food/cover/thumbs/DSC07548.jpg" alt="Food" loading="lazy">
-                <div class="work-caption">
-                    <h3>Food</h3>
-                    <span>View Project &rarr;</span>
-                </div>
-            </a>
-            <a href="project-concerts.html" class="bento-item reveal">
-                <img src="images/projects/concerts/cover/thumbs/DSC06487.jpg" data-covers="images/projects/concerts/cover/thumbs/DSC01805-Enhanced-NR.jpg|images/projects/concerts/cover/thumbs/DSC05947.jpg|images/projects/concerts/cover/thumbs/DSC06487.jpg" alt="Concerts" loading="lazy">
-                <div class="work-caption">
-                    <h3>Concerts</h3>
+                    <h3>Formula 1</h3>
                     <span>View Project &rarr;</span>
                 </div>
             </a>
@@ -128,16 +141,63 @@
         </div>
     </section>
 
-    <!-- Trusted By -->
-    <section class="container" style="padding-top: 5vh; padding-bottom: 10vh;">
-        <h2 class="section-title reveal" style="text-align: center; font-size: 2rem; color: var(--text-secondary);">trusted by</h2>
-        <div class="clients-grid reveal">
-            <img src="images/main_page/clients/LOTUS_Roundel_Primary_RGB.png" alt="Lotus" class="client-logo" loading="lazy">
-            <img src="images/main_page/clients/images (1).png" alt="Park Bench Deli" class="client-logo" loading="lazy">
-            <img src="images/main_page/clients/images (2).png" alt="Sundays Spirits" class="client-logo" loading="lazy">
-            <img src="images/main_page/clients/images (3).png" alt="Isaac Thread" class="client-logo" loading="lazy">
-            <img src="images/main_page/clients/images.png" alt="Client" class="client-logo" loading="lazy">
-        </div>
+    <!-- Trusted By: one row per client. To give a row a frame from the shoot, add the
+         <span class="client-frame"> with a thumbnail from images\projects\...\thumbs\ and turn
+         the <div class="client-link"> into <a href="project-....html" class="client-link">.
+         Names and notes live in content.txt under [clients.*]. -->
+    <section class="container" id="clients" style="padding-top: 5vh; padding-bottom: 10vh;">
+        <h2 class="section-title reveal" style="font-size: 2rem; color: var(--text-secondary);">trusted by</h2>
+        <ul class="client-rows">
+            <li class="client-row reveal">
+                <a href="project-automotive.html" class="client-link">
+                    <img src="images/main_page/clients/lotus.png" alt="Lotus" class="client-logo" loading="lazy" decoding="async">
+                    <span class="client-text">
+                        <span class="client-name"><!--T:clients.lotus.name-->Lotus<!--/T--></span>
+                        <span class="client-note"><!--T:clients.lotus.note-->Emira and Exige, on the road and in the garage<!--/T--></span>
+                    </span>
+                    <span class="client-frame"><img src="images/projects/automotive/cover/thumbs/MSP09455-Enhanced-NR.jpg" alt="" loading="lazy" decoding="async"></span>
+                    <span class="client-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            </li>
+            <li class="client-row reveal">
+                <a href="project-food.html" class="client-link">
+                    <img src="images/main_page/clients/sundays-spirits.png" alt="Sundays Spirits" class="client-logo" loading="lazy" decoding="async">
+                    <span class="client-text">
+                        <span class="client-name"><!--T:clients.sundays-spirits.name-->Sundays Spirits<!--/T--></span>
+                        <span class="client-note"><!--T:clients.sundays-spirits.note-->The whisky, behind the bar<!--/T--></span>
+                    </span>
+                    <span class="client-frame"><img src="images/projects/food/5x4/thumbs/DSC08904.jpg" alt="" loading="lazy" decoding="async"></span>
+                    <span class="client-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            </li>
+            <li class="client-row reveal">
+                <div class="client-link">
+                    <img src="images/main_page/clients/park-bench-deli.png" alt="Park Bench Deli" class="client-logo" loading="lazy" decoding="async">
+                    <span class="client-text">
+                        <span class="client-name"><!--T:clients.park-bench-deli.name-->Park Bench Deli<!--/T--></span>
+                        <span class="client-note"><!--T:clients.park-bench-deli.note--><!--/T--></span>
+                    </span>
+                </div>
+            </li>
+            <li class="client-row reveal">
+                <div class="client-link">
+                    <img src="images/main_page/clients/isaac-thread.png" alt="Isaac Thread" class="client-logo" loading="lazy" decoding="async">
+                    <span class="client-text">
+                        <span class="client-name"><!--T:clients.isaac-thread.name-->Isaac Thread<!--/T--></span>
+                        <span class="client-note"><!--T:clients.isaac-thread.note--><!--/T--></span>
+                    </span>
+                </div>
+            </li>
+            <li class="client-row reveal">
+                <div class="client-link">
+                    <img src="images/main_page/clients/naga.png" alt="Naga" class="client-logo" loading="lazy" decoding="async">
+                    <span class="client-text">
+                        <span class="client-name"><!--T:clients.naga.name-->Naga<!--/T--></span>
+                        <span class="client-note"><!--T:clients.naga.note--><!--/T--></span>
+                    </span>
+                </div>
+            </li>
+        </ul>
     </section>
     </main>
 

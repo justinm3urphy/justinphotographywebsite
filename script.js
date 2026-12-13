@@ -72,6 +72,213 @@
         update();
     });
 
+    // --- Hero index (home) -----------------------------------------------------
+    // Hovering or focusing an album in the list crossfades the hero frame to
+    // that album's cover. Two spare <img> layers alternate so album-to-album
+    // is also a crossfade, not a cut. Frames load on first hover after a
+    // short intent delay (a cursor sweeping across the list fetches nothing).
+    // Fine pointers only: on touch the list is plain links.
+    run('hero-index', () => {
+        const list = document.querySelector('.hero-index');
+        const layers = Array.from(document.querySelectorAll('.hero-image-alt'));
+        if (!list || layers.length < 2) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        const loaded = {};
+        let want = null;   // the frame we are waiting to show, or null after leave
+        let top = 0;       // which layer is currently showing
+        let timer = 0;
+
+        const load = src => new Promise(resolve => {
+            if (loaded[src]) return resolve(true);
+            const i = new Image();
+            i.onload = () => { loaded[src] = true; resolve(true); };
+            i.onerror = () => resolve(false);
+            i.src = src;
+        });
+
+        const showFrame = src => {
+            want = src;
+            load(src).then(ok => {
+                if (!ok || want !== src) return;
+                if (layers[top].classList.contains('is-on') && layers[top].src.endsWith(src)) return;
+                const next = 1 - top;
+                layers[next].src = src;
+                layers[next].classList.add('is-on');
+                layers[top].classList.remove('is-on');
+                top = next;
+            });
+        };
+
+        const clearFrame = () => {
+            want = null;
+            clearTimeout(timer);
+            layers.forEach(l => l.classList.remove('is-on'));
+        };
+
+        list.querySelectorAll('a[data-frame]').forEach(a => {
+            const src = a.dataset.frame;
+            const on = () => {
+                clearTimeout(timer);
+                list.classList.add('is-hot');
+                list.querySelectorAll('a').forEach(x => x.classList.toggle('is-hot', x === a));
+                timer = setTimeout(() => showFrame(src), 60);
+            };
+            const off = () => {
+                list.classList.remove('is-hot');
+                a.classList.remove('is-hot');
+                clearFrame();
+            };
+            a.addEventListener('pointerenter', on);
+            a.addEventListener('pointerleave', off);
+            a.addEventListener('focus', on);
+            a.addEventListener('blur', off);
+        });
+    });
+
+    // --- Light table (gallery) -------------------------------------------------
+    // Index = the justified rows the build emits. Light table = the same
+    // tiles scattered across a fixed-height canvas with a seeded jitter and
+    // tilt, so the layout is the same on every visit. Mouse and pen can drag
+    // a print (touch keeps scrolling the page); a click still opens the
+    // lightbox. The choice is remembered. Phone widths get the index only.
+    run('light-table', () => {
+        const grid = document.querySelector('.gallery-masonry');
+        const tools = document.querySelector('.gallery-tools');
+        if (!grid || !tools) return;
+        const tiles = Array.from(grid.querySelectorAll('.gallery-photo'));
+        const buttons = Array.from(tools.querySelectorAll('.view-btn'));
+        const hint = tools.querySelector('.view-hint');
+        const wide = window.matchMedia('(min-width: 769px)');
+        if (tiles.length < 2 || buttons.length < 2) return;
+
+        let view = 'index';
+        let zTop = 1;
+
+        // Deterministic layout: same scatter every visit (LCG, fixed seed).
+        const layout = () => {
+            let seed = 20260913;
+            const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+            const W = grid.clientWidth;
+            const cols = Math.max(2, Math.round(W / 240));
+            const colW = W / cols;
+            const printW = colW * 0.74;
+            let bottom = 0;
+            tiles.forEach((t, i) => {
+                const r = parseFloat(t.style.getPropertyValue('--r')) || 1;
+                const w = printW;
+                const h = w / r;
+                const col = i % cols;
+                const row = Math.floor(i / cols);
+                const x = col * colW + colW * 0.13 + (rnd() - 0.5) * colW * 0.3;
+                const y = row * colW * 0.92 + (rnd() - 0.5) * colW * 0.28;
+                const rot = (rnd() - 0.5) * 9;
+                t.style.width = w + 'px';
+                t.style.height = h + 'px';
+                t.dataset.x = x; t.dataset.y = y; t.dataset.rot = rot;
+                t.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg)';
+                bottom = Math.max(bottom, y + h);
+            });
+            grid.style.height = Math.ceil(bottom + 24) + 'px';
+        };
+
+        const clearLayout = () => {
+            tiles.forEach(t => {
+                t.style.width = t.style.height = t.style.transform = t.style.zIndex = '';
+                delete t.dataset.x; delete t.dataset.y; delete t.dataset.rot;
+            });
+            grid.style.height = '';
+        };
+
+        const apply = () => {
+            grid.classList.toggle('is-table', view === 'table');
+            if (view === 'table') layout(); else clearLayout();
+            buttons.forEach(b => {
+                const on = b.dataset.view === view;
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            if (hint) hint.textContent = view === 'table' ? 'drag to move - click to open' : '';
+        };
+
+        const setView = (v, animate) => {
+            if (v === view) return;
+            view = v;
+            try { localStorage.setItem('gallery-view', v); } catch (e) { /* private mode */ }
+            if (!animate || reduceMotion.matches) { apply(); return; }
+            grid.classList.add('is-switching');
+            setTimeout(() => { apply(); grid.classList.remove('is-switching'); }, 150);
+        };
+
+        buttons.forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));
+
+        let resizeTimer = 0;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (!wide.matches && view === 'table') { setView('index', false); return; }
+                if (view === 'table') layout();
+            }, 120);
+        });
+
+        // --- Drag a print -----------------------------------------------------
+        // Mouse and pen only: a finger must still scroll the page. 6 px of
+        // movement separates a drag from a click; a drag swallows the click
+        // that follows it so the lightbox doesn't open on release.
+        let drag = null;
+        grid.addEventListener('pointerdown', e => {
+            if (view !== 'table' || drag || e.pointerType === 'touch' || e.button !== 0) return;
+            const t = e.target.closest('.gallery-photo');
+            if (!t) return;
+            // Without this the browser starts a native image drag on the first
+            // move and cancels the pointer stream (pointercancel at 0,0).
+            e.preventDefault();
+            drag = { t: t, id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false,
+                     bx: parseFloat(t.dataset.x) || 0, by: parseFloat(t.dataset.y) || 0,
+                     rot: parseFloat(t.dataset.rot) || 0 };
+            t.style.zIndex = ++zTop;
+            try { t.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+        });
+        grid.addEventListener('pointermove', e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+            if (!drag.moved) {
+                if (Math.hypot(dx, dy) < 6) return;
+                drag.moved = true;
+                drag.t.classList.add('is-grabbed');
+            }
+            drag.t.style.transform = 'translate(' + (drag.bx + dx) + 'px,' + (drag.by + dy) + 'px) rotate(' + drag.rot + 'deg) scale(1.03)';
+        });
+        const release = e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const d = drag; drag = null;
+            d.t.classList.remove('is-grabbed');
+            if (!d.moved) return;
+            if (e.type === 'pointercancel') {
+                // Interrupted (e.g. the window lost focus): back where it was.
+                d.t.style.transform = 'translate(' + d.bx + 'px,' + d.by + 'px) rotate(' + d.rot + 'deg)';
+                return;
+            }
+            const x = d.bx + (e.clientX - d.x0), y = d.by + (e.clientY - d.y0);
+            d.t.dataset.x = x; d.t.dataset.y = y;
+            d.t.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + d.rot + 'deg)';
+            d.t.dataset.dragged = '1';
+            setTimeout(() => { delete d.t.dataset.dragged; }, 0);
+        };
+        grid.addEventListener('pointerup', release);
+        grid.addEventListener('pointercancel', release);
+        grid.addEventListener('click', e => {
+            const t = e.target.closest('.gallery-photo');
+            if (t && t.dataset.dragged) { e.stopPropagation(); e.preventDefault(); }
+        }, true);
+
+        // Remembered choice, applied before the tiles reveal.
+        let saved = null;
+        try { saved = localStorage.getItem('gallery-view'); } catch (e) { /* private mode */ }
+        if (saved === 'table' && wide.matches) { view = 'table'; }
+        apply();
+    });
+
     // --- Gear stage (meet me) --------------------------------------------------
     // The section is a tall track with a sticky stage inside. Scroll progress
     // through the track picks the active item; CSS does the crossfade. Items
@@ -152,7 +359,23 @@
         const prev = button('lightbox-nav lightbox-prev', '&#10094;', 'Previous photo');
         const next = button('lightbox-nav lightbox-next', '&#10095;', 'Next photo');
         const close = button('lightbox-close', '&times;', 'Close');
-        lightbox.append(img, prev, next, close);
+
+        // Caption strip: "album . 07 / 43", then the caption and settings the
+        // build wrote from captions.txt (data-caption / data-meta), if any.
+        const caption = document.createElement('div');
+        caption.className = 'lightbox-caption';
+        const capIndex = document.createElement('span');
+        capIndex.className = 'lightbox-caption-index';
+        const capText = document.createElement('span');
+        capText.className = 'lightbox-caption-text';
+        const capMeta = document.createElement('span');
+        capMeta.className = 'lightbox-caption-meta';
+        caption.append(capIndex, capText, capMeta);
+        const h1 = document.querySelector('main h1');
+        const album = h1 ? h1.textContent.trim().toLowerCase() : '';
+        const pad = n => (n < 10 ? '0' : '') + n;
+
+        lightbox.append(img, prev, next, close, caption);
         document.body.appendChild(lightbox);
 
         const fullSrc = p => p.dataset.full || p.src;
@@ -177,6 +400,9 @@
             img.src = p.currentSrc || p.src;
             img.alt = p.alt || '';
             img.classList.add('is-loading');
+            capIndex.textContent = (album ? album + ' · ' : '') + pad(index + 1) + ' / ' + order.length;
+            capText.textContent = p.dataset.caption || '';
+            capMeta.textContent = p.dataset.meta || '';
             const full = new Image();
             pending = full;
             full.onload = () => { if (pending === full) { img.src = full.src; img.classList.remove('is-loading'); } };
@@ -290,7 +516,7 @@
         lightbox.addEventListener('pointerdown', e => {
             if (!lightbox.classList.contains('active') || e.pointerType === 'mouse') return;
             if (swipe.id !== null || stepping) return;          // one finger at a time
-            if (e.target === prev || e.target === next || e.target === close) return;
+            if (e.target === prev || e.target === next || e.target === close || caption.contains(e.target)) return;
             swipe.id = e.pointerId; swipe.x0 = e.clientX; swipe.y0 = e.clientY; swipe.axis = null;
             swipe.samples = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
             try { lightbox.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
