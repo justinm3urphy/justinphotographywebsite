@@ -135,6 +135,17 @@ TO ADD A WHOLE NEW PROJECT
      If you forget step 2, the script tells you exactly which
      folder has no page yet.
 
+TO GROUP AN ALBUM INTO SHOOTS  (Lotus Cup, Lauv, ...)
+  Open  shoots.txt.  One block per shoot: which album, title,
+  date, your write-up (text =) and the photo file names in the
+  order to show them. The instructions are at the top of the file.
+  A blank date or write-up is simply left off the page. Photos no
+  shoot lists appear under "More". Save, run UPDATE WEBSITE.bat.
+
+  Don't hand-edit the photo area of a project-*.html page: the
+  build rewrites everything between the SHOOTS:START and
+  SHOOTS:END comments.
+
 TO CAPTION PHOTOS  (the line under a photo in the viewer)
   Open  captions.txt  (double-click, opens in Notepad). Every photo on
   the site is listed, one per line:

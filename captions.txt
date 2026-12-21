@@ -323,3 +323,31 @@ images/projects/commission/5x4/DSC07414.jpg |  |  | export has no camera data
 
 # --- food ---
 images/projects/food/4x5/DSC07165.jpg |  |  | export has no camera data
+
+# --- automotive ---
+images/projects/automotive/4x5/DSC07928.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC07917-Edit.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC07956.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08232.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC07992.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08110.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08034.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08073.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08088.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC07947.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC08037.jpg |  |  | export has no camera data
+images/projects/automotive/4x5/DSC07909.jpg |  |  | export has no camera data
+
+# --- f1 ---
+images/projects/f1/4x5/MSP05992.jpg |  | 1/60s f/16 24mm | 2026-08-30 . 24-70mm
+images/projects/f1/4x5/MSP05897.jpg |  | 1/30s f/18 34mm | 2026-08-30 . 24-70mm
+images/projects/f1/4x5/MSP05973.jpg |  | 1/60s f/18 35mm | 2026-08-30 . 24-70mm
+images/projects/f1/4x5/MSP05843.jpg |  | 1/60s f/16 24mm | 2026-08-30 . 24-70mm
+images/projects/f1/4x5/MSP05877.jpg |  | 1/30s f/18 36mm | 2026-08-30 . 24-70mm
+images/projects/f1/4x5/DSC01295.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC01286.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC01361.jpg |  | 1/2500s f/2.8 200mm | 2024-09-20 . FE 70-200mm
+images/projects/f1/4x5/DSC01097.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC01306.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC01081.jpg |  | 1/1250s f/6.3 211mm | 2024-09-20 . FE 200-600mm
+images/projects/f1/4x5/DSC01399.jpg |  | 1/2500s f/2.8 137mm | 2024-09-20 . FE 70-200mm

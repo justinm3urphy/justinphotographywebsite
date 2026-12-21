@@ -187,6 +187,105 @@ function Sync-CaptionsFile {
     Write-Host "captions.txt: $($new.Count) photo(s) added - open it to write captions."
 }
 
+# ---------------------------------------------------------------------------
+# Shoots. shoots.txt (site root) groups an album's photos into named shoots,
+# each with a date and a short write-up:
+#
+#     [lotus-cup]
+#     album  = automotive
+#     title  = Lotus Cup
+#     date   = Mar 2026
+#     text   = A few sentences about the day.
+#     photos = MSP09107(1).jpg, MSP01560.jpg
+#
+# Photos are listed by file name, in the order they should appear. Anything in
+# the album that no shoot lists goes in a "More" section at the end. An album
+# with no shoots in the file stays one plain grid. The writing lives there, not
+# in content.txt, because these sections are regenerated on every build.
+# ---------------------------------------------------------------------------
+$script:ShootList = New-Object System.Collections.ArrayList
+if (Test-Path "shoots.txt") {
+    $cur = $null
+    foreach ($line in (Get-Content "shoots.txt" -Encoding UTF8)) {
+        if ($line -match '^\s*(#|$)') { continue }
+        if ($line -match '^\s*\[([A-Za-z0-9_-]+)\]\s*$') {
+            $cur = @{ slug = $matches[1].ToLower(); album = ''; title = ''; date = ''; text = ''; photos = @() }
+            [void]$script:ShootList.Add($cur)
+            continue
+        }
+        if ($cur -and $line -match '^\s*(album|title|date|text|photos)\s*=\s*(.*)$') {
+            $k = $matches[1]; $v = $matches[2].Trim()
+            if ($k -eq 'photos') { $cur.photos += @($v -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }) }
+            else { $cur[$k] = $v }
+        }
+    }
+}
+
+function Get-PhotoTile($ph, $alt, $n) {
+    return "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $ph.thumb)><img src=`"$($ph.thumb)`" data-full=`"$($ph.full)`"$(Get-CaptionAttrs $ph.full $alt)$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $ph.thumb)></div>`r`n"
+}
+
+# The whole gallery area of an album page, between the SHOOTS markers.
+function Get-GalleryBlock($p) {
+    $photos = @()
+    foreach ($fmt in @("4x5", "5x4", "16x9")) {
+        $dir = "images\projects\$p\$fmt"
+        if (-not (Test-Path $dir)) { continue }
+        foreach ($img in (Get-ChildItem -Path $dir -File | Where-Object { $_.Extension -match "\.(jpg|jpeg|png|webp)$" })) {
+            $full  = "images/projects/$p/$fmt/" + $img.Name
+            $thumb = if (Test-Path "$dir\thumbs\$($img.Name)") { "images/projects/$p/$fmt/thumbs/" + $img.Name } else { $full }
+            $photos += @{ name = $img.Name; full = $full; thumb = $thumb }
+        }
+    }
+    $shoots = @($script:ShootList | Where-Object { $_.album -eq $p })
+    $n = 0
+
+    if ($shoots.Count -eq 0) {
+        $tiles = ""
+        foreach ($ph in $photos) { $tiles += Get-PhotoTile $ph "$p detail" $n; $n++ }
+        if ($tiles -eq "") { $tiles = "            <!-- No images uploaded here yet -->`r`n" }
+        return "    <section class=`"container`" style=`"padding-top: 0;`">`r`n        <div class=`"gallery-masonry`">`r`n$tiles        </div>`r`n    </section>`r`n"
+    }
+
+    $byName = @{}
+    foreach ($ph in $photos) { if (-not $byName.ContainsKey($ph.name)) { $byName[$ph.name] = $ph } }
+    $used = @{}
+    $sections = @()   # each: slug, title, date, text, photos
+    foreach ($s in $shoots) {
+        $list = @()
+        foreach ($name in $s.photos) {
+            if (-not $byName.ContainsKey($name)) { Write-Host "WARNING: shoots.txt [$($s.slug)] lists $name but it is not in images\projects\$p" -ForegroundColor Yellow; continue }
+            if ($used.ContainsKey($name)) { Write-Host "WARNING: shoots.txt lists $name in more than one shoot - kept in the first" -ForegroundColor Yellow; continue }
+            $used[$name] = $true
+            $list += $byName[$name]
+        }
+        if ($list.Count -eq 0) { Write-Host "WARNING: shoots.txt [$($s.slug)] has no photos in $p - skipped" -ForegroundColor Yellow; continue }
+        $sections += @{ slug = $s.slug; title = $s.title; date = $s.date; text = $s.text; photos = $list }
+    }
+    $rest = @($photos | Where-Object { -not $used.ContainsKey($_.name) })
+    if ($rest.Count -gt 0) { $sections += @{ slug = 'more'; title = 'More'; date = ''; text = ''; photos = $rest } }
+
+    $html = ""
+    if ($sections.Count -gt 1) {
+        $html += "    <nav class=`"container shoot-nav`" aria-label=`"Shoots in this album`">`r`n        <ul>`r`n"
+        foreach ($sec in $sections) { $html += "            <li><a href=`"#$($sec.slug)`">$(Esc-Attr $sec.title)</a></li>`r`n" }
+        $html += "        </ul>`r`n    </nav>`r`n"
+    }
+    foreach ($sec in $sections) {
+        $count = "$($sec.photos.Count) photo" + $(if ($sec.photos.Count -ne 1) { "s" } else { "" })
+        $meta = if ($sec.date -ne '') { "$(Esc-Attr $sec.date) &middot; $count" } else { $count }
+        $html += "    <section class=`"container shoot`" id=`"$($sec.slug)`" data-title=`"$(Esc-Attr $sec.title)`">`r`n"
+        $html += "        <header class=`"shoot-head reveal`">`r`n"
+        $html += "            <p class=`"shoot-meta`">$meta</p>`r`n"
+        $html += "            <h2 class=`"shoot-title`">$(Esc-Attr $sec.title)</h2>`r`n"
+        if ($sec.text -ne '') { $html += "            <p class=`"shoot-text`">$(Esc-Attr $sec.text)</p>`r`n" }
+        $html += "        </header>`r`n        <div class=`"gallery-masonry`">`r`n"
+        foreach ($ph in $sec.photos) { $html += Get-PhotoTile $ph "$($sec.title), $p photograph" $n; $n++ }
+        $html += "        </div>`r`n    </section>`r`n"
+    }
+    return $html
+}
+
 function Write-Page($Path,$Text) {
     # Trim every trailing newline, then add back exactly one.
     # Set-Content used to append a newline on top of the one already there,
@@ -257,28 +356,18 @@ foreach ($p in $projects) {
             $content = $content -replace '<meta property="og:image" content="[^"]*">', ('<meta property="og:image" content="' + $ogImage + '">')
         }
 
-        # --- Masonry Gallery ---
-        $htmlStr = ""
-        $n = 0
-        $formats = @("4x5", "5x4", "16x9")
-        foreach ($fmt in $formats) {
-            if (Test-Path "images\projects\$p\$fmt") {
-                $imgs = Get-ChildItem -Path "images\projects\$p\$fmt" -File | Where-Object { $_.Extension -match "\.(jpg|jpeg|png|webp)$" }
-                foreach ($img in $imgs) {
-                    $full  = "images/projects/$p/$fmt/" + $img.Name
-                    $thumb = if (Test-Path "images\projects\$p\$fmt\thumbs\$($img.Name)") { "images/projects/$p/$fmt/thumbs/" + $img.Name } else { $full }
-                    $htmlStr += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`"$(Get-CaptionAttrs $full "$p detail")$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
-                    $n++
-                }
-            }
+        # --- Gallery: one plain grid, or the shoots from shoots.txt ---
+        $galleryBlock = "<!-- SHOOTS:START (written by UPDATE WEBSITE.bat from shoots.txt - edit that file, not this block) -->`r`n" + (Get-GalleryBlock $p) + "    <!-- SHOOTS:END -->"
+        $m = [regex]::Match($content, '(?s)<!-- SHOOTS:START.*?<!-- SHOOTS:END -->')
+        if (-not $m.Success) {
+            # First run on a page that has not been marked yet: take over the old plain grid.
+            $m = [regex]::Match($content, '(?s)<section class="container" style="padding-top: 0;">\s*<div class="gallery-masonry">.*?</div>\s*</section>')
         }
-
-        $pattern = "(?s)<div class=`"gallery-masonry`">.*?</div>\s*</section>"
-        if ($htmlStr -eq "") {
-            $htmlStr = "            <!-- No images uploaded here yet -->`r`n"
+        if ($m.Success) {
+            $content = $content.Substring(0, $m.Index) + $galleryBlock + $content.Substring($m.Index + $m.Length)
+        } else {
+            Write-Host "WARNING: could not find the gallery on $file - photos not synced" -ForegroundColor Yellow
         }
-        $replacement = "<div class=`"gallery-masonry`">`r`n$htmlStr        </div>`r`n    </section>"
-        $content = $content -replace $pattern, $replacement
 
         # --- "Next album" link in the enquire box: the albums cycle in folder order ---
         $idx = [array]::IndexOf($projects, $p)

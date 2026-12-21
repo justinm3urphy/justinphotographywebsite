@@ -7,6 +7,7 @@ exclude:
   - "README.md"
   - "content.txt"
   - "captions.txt"
+  - "shoots.txt"
   - "PREVIEW.bat"
   - "UPDATE WEBSITE.bat"
   - "_scripts"

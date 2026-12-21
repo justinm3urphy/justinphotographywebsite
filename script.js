@@ -400,7 +400,15 @@
             img.src = p.currentSrc || p.src;
             img.alt = p.alt || '';
             img.classList.add('is-loading');
-            capIndex.textContent = (album ? album + ' · ' : '') + pad(index + 1) + ' / ' + order.length;
+            // On an album grouped into shoots the strip counts within the shoot:
+            // "lotus cup · 03 / 08". Arrow keys still carry on into the next shoot.
+            const shoot = p.closest('.shoot');
+            if (shoot) {
+                const mates = order.filter(o => o.closest('.shoot') === shoot);
+                capIndex.textContent = (shoot.dataset.title || album || '').toLowerCase() + ' · ' + pad(mates.indexOf(p) + 1) + ' / ' + pad(mates.length);
+            } else {
+                capIndex.textContent = (album ? album + ' · ' : '') + pad(index + 1) + ' / ' + order.length;
+            }
             capText.textContent = p.dataset.caption || '';
             capMeta.textContent = p.dataset.meta || '';
             const full = new Image();

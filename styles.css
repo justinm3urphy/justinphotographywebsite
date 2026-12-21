@@ -1817,3 +1817,105 @@ a.client-link:active {
         transform: none;
     }
 }
+
+
+/* ============================================================
+   SHOOTS - an album page grouped into named shoots (shoots.txt).
+   A jump list on top, then per shoot: date + count, title,
+   write-up, photos. Photos keep the justified rows above.
+   ============================================================ */
+.shoot-nav {
+    padding-top: 0.5rem;
+    padding-bottom: 0;
+}
+
+.shoot-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.shoot-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 150ms ease-out, border-color 150ms ease-out, transform 100ms ease-out;
+}
+
+.shoot-nav a:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .shoot-nav a:hover {
+        color: var(--text-primary);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+.shoot-nav a:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.shoot {
+    padding-top: 5rem;
+    padding-bottom: 0;
+    scroll-margin-top: 1rem;
+}
+
+.shoot-head {
+    max-width: 46rem;
+    margin-bottom: 1.75rem;
+}
+
+.shoot-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+}
+
+.shoot-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.shoot-text {
+    margin-top: 1rem;
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .shoot {
+        padding-top: 3.5rem;
+    }
+
+    .shoot-head {
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shoot-nav a {
+        transition-duration: 1ms;
+    }
+}

@@ -1,0 +1,143 @@
+# ============================================================
+#  SHOOTS
+# ============================================================
+#  Groups each album's photos into named shoots, each with a date
+#  and a short write-up. Shown on the album page as a section per
+#  shoot (title, date, write-up, photos) with a jump list on top.
+#
+#  One block per shoot:
+#
+#    [lotus-cup]            <- short id, lowercase, no spaces. It is the
+#                              link to that shoot: cogroup.studio/project-automotive.html#lotus-cup
+#    album  = automotive    <- automotive, aviation, commission, concerts, f1, food
+#    title  = Lotus Cup
+#    date   = Mar 2026      <- optional, shown above the title
+#    text   = A few sentences about the day. Optional. One line.
+#    photos = A.jpg, B.jpg  <- file names, in the order to show them
+#
+#  - Shoots appear in the order they are listed here (newest first reads well).
+#  - Photos nobody lists drop into a "More" section at the end.
+#  - An album with no shoots here stays one plain grid.
+#  - To move a photo, change which shoot lists it. To add photos to a
+#    shoot, drop them in images\projects\<album>\4x5 (or 5x4, 16x9),
+#    add the file name to its photos line, run UPDATE WEBSITE.bat.
+#  - Lines starting with # are notes.
+#
+#  Still to fill in (blank = left out of the page): dates marked ??
+#  and every text = line. Your words, not mine.
+# ============================================================
+
+# ------------------------------------------------------------
+#  AUTOMOTIVE
+# ------------------------------------------------------------
+[lotus-track-day]
+album  = automotive
+title  = Lotus Track Day
+date   = Sep 2026
+text   =
+photos = MSP07514.jpg, MSP08453.jpg
+
+[lotus-evija]
+album  = automotive
+title  = Lotus Evija
+date   = Jul 2026
+text   =
+photos = MSP04638.jpg, MSP04645.jpg, MSP04675-Edit.jpg, MSP04691.jpg
+
+# ?? date: when was the Lotus Cup?
+[lotus-cup]
+album  = automotive
+title  = Lotus Cup
+date   =
+text   =
+photos = MSP09107(1).jpg, MSP01560.jpg, MSP02593-Enhanced-NR.jpg, MSP05267-Enhanced-NR.jpg, MSP05878-Enhanced-NR.jpg, MSP04316-Enhanced-NR.jpg, MSP04529-Enhanced-NR.jpg, MSP01339.jpg
+
+[lotus-charity-drive]
+album  = automotive
+title  = Lotus Charity Drive
+date   = Mar 2025
+text   =
+photos = MSP09455-Enhanced-NR.jpg, MSP09058.jpg
+
+# ?? date (and a better title if it was an event)
+[porsche-911]
+album  = automotive
+title  = Porsche 911
+date   =
+text   =
+photos = DSC06880.jpg, DSC04251.jpg, DSC04283.jpg, DSC08716.jpg, DSC08763.jpg, DSC08704.jpg
+
+[cars-n-coffee-2023]
+album  = automotive
+title  = Cars n Coffee
+date   = Nov 2023
+text   =
+photos = DSC07928.jpg, DSC07917-Edit.jpg, DSC07956.jpg, DSC08232.jpg, DSC07992.jpg, DSC08110.jpg, DSC08034.jpg, DSC08073.jpg, DSC08088.jpg, DSC07947.jpg, DSC08037.jpg, DSC07909.jpg
+
+# ------------------------------------------------------------
+#  AVIATION
+# ------------------------------------------------------------
+[singapore-airshow-2026]
+album  = aviation
+title  = Singapore Airshow 2026
+date   = Feb 2026
+text   =
+photos = MSP08267.jpg, MSP06558-Edit.jpg, MSP01030.jpg, MSP09906.jpg, MSP03337.jpg, MSP06061.jpg, MSP06574.jpg
+
+[ndp-2025]
+album  = aviation
+title  = NDP 2025 Rehearsals
+date   = Jul 2025
+text   =
+photos = MSP00760-Enhanced-NR.jpg, MSP00763-Enhanced-NR.jpg, MSP06948-Enhanced-NR.jpg, MSP07039-Enhanced-NR.jpg, MSP07986-Enhanced-NR.jpg
+
+[osan-air-power-day]
+album  = aviation
+title  = Osan Air Power Day
+date   = May 2025
+text   =
+photos = MSP06375-Enhanced-NR.jpg, MSP06467-Enhanced-NR.jpg, MSP06484-Enhanced-NR.jpg, MSP06569-Enhanced-NR.jpg, MSP06544-Enhanced-NR.jpg, MSP07968-Enhanced-NR.jpg
+
+# ------------------------------------------------------------
+#  CONCERTS
+# ------------------------------------------------------------
+[honne-sgp-2024]
+album  = concerts
+title  = Honne, Singapore GP 2024
+date   = Sep 2024
+text   =
+photos = DSC01805-Enhanced-NR.jpg, DSC01861-Enhanced-NR.jpg, DSC02041-Enhanced-NR.jpg, DSC02118-Enhanced-NR.jpg, DSC02171-Enhanced-NR.jpg, DSC02194-Enhanced-NR.jpg, DSC02260-Enhanced-NR.jpg
+
+[lauv-2023]
+album  = concerts
+title  = Lauv
+date   = Sep 2023
+text   =
+photos = DSC02095.jpg, DSC02173.jpg, DSC02300.jpg, DSC02349.jpg, DSC02433.jpg
+
+# ------------------------------------------------------------
+#  FORMULA 1
+# ------------------------------------------------------------
+[orchard-demo-run]
+album  = f1
+title  = Orchard Road Demo Run
+date   = Aug 2026
+text   =
+photos = MSP05735.jpg, MSP05992.jpg, MSP05897.jpg, MSP05973.jpg, MSP05843.jpg, MSP05877.jpg
+
+[sgp-2024-practice]
+album  = f1
+title  = Singapore GP 2024, Practice
+date   = Sep 2024
+text   =
+photos = DSC01295.jpg, DSC01286.jpg, DSC01361.jpg, DSC01097.jpg, DSC01306.jpg, DSC01081.jpg, DSC01399.jpg, DSC02287-Enhanced-NR.jpg, DSC02495-Enhanced-NR.jpg, DSC02552-Enhanced-NR.jpg, DSC02607-Enhanced-NR.jpg, DSC02651-Enhanced-NR.jpg
+
+# ------------------------------------------------------------
+#  COMMISSION
+# ------------------------------------------------------------
+[isaac-thread]
+album  = commission
+title  = Isaac Thread
+date   =
+text   =
+photos = DSC07451.jpg, DSC07493.jpg, DSC07414.jpg
