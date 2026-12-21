@@ -29,8 +29,9 @@ justintangapple@gmail.com
 [site.copyright]
 &copy; 2026 Justin Tang
 
+# The "Want one?" link carries your address - if you change site.email, change it here too.
 [site.built_with]
-Built with Google Antigravity
+Site designed and built by me. <a href="mailto:justintangapple@gmail.com?subject=Website%20like%20yours">Want one?</a>
 
 # The "enquire" box at the end of every project album
 [site.cta_lead]
@@ -74,6 +75,7 @@ Bags and backpacks, shot around town
 Naga
 
 [clients.naga.note]
+Menu and cocktail shoots
 
 
 
@@ -91,16 +93,16 @@ I photograph cars, aircraft, live music and food. Based in Singapore, open for c
 who i am
 
 [home.about_body]
-I'm Justin. Most of what I photograph has an engine in it, though I shoot a fair amount of live music and food as well. I also take on creative direction and content work, usually as part of a team rather than on my own. If you've got something in mind, tell me about it.
+I'm Justin, a photographer in Singapore. Most of what I shoot has an engine in it: cars, aircraft and Formula 1. I also shoot live music and food, and take on creative direction and content work, either running the shoot myself or working inside your team. Tell me what you have in mind.
 
 [home.based_in]
 Singapore
 
 [home.specialties]
-Automotive, Concerts, Aviation, Food
+Automotive, Aviation, Formula 1, Concerts, Food
 
 [home.available]
-Freelance / Commission Work
+Commissions, brand and editorial shoots
 
 [home.works_heading]
 selected works
@@ -117,10 +119,23 @@ justin tang
 A photographer in Singapore, usually somewhere near something loud.
 
 [meetme.body]
-I'm Justin. I photograph cars, aircraft, concerts and food, and I do creative direction and content work when a project calls for it. I like working with other people on things: most of the work I'm happiest with came out of a team rather than a solo shoot. If you'd like to work together, send me an email.
+I'm Justin. I photograph cars, aircraft, concerts and food, and I do creative direction and content work when a project calls for it. I can run a shoot end to end on my own, and I'm just as happy slotting into an agency or brand team. If you'd like to work together, email me the date, the place and what the photos are for.
 
 [meetme.location]
 Singapore
+
+# The "work with me" block
+[meetme.work_heading]
+work with me
+
+[meetme.work_what]
+Cars, aircraft, events, live music, food and drink, products
+
+[meetme.work_get]
+Edited high-resolution files, cropped for web and social
+
+[meetme.work_book]
+Email the date, the place and what the photos are for
 
 
 # ------------------------------------------------------------
@@ -234,10 +249,10 @@ Food, shot so it looks like something you'd actually want to eat. Mostly styling
 Formula 1
 
 [project.f1.role]
-Role: Designer
+Role: Photographer
 
 [project.f1.desc]
-Design work rather than photography. Graphic design and creative direction for Formula 1 promotional material.
+Singapore Grand Prix weekends: practice sessions, the Orchard Road demo run, and the city around the circuit.
 
 
 # ------------------------------------------------------------
@@ -245,7 +260,7 @@ Design work rather than photography. Graphic design and creative direction for F
 # ------------------------------------------------------------
 
 [project.commission.title]
-commission
+client work
 
 [project.commission.role]
 Role: Freelance Photographer

@@ -141,3 +141,21 @@ title  = Isaac Thread
 date   =
 text   =
 photos = DSC07451.jpg, DSC07493.jpg, DSC07414.jpg
+
+
+# ------------------------------------------------------------
+#  FOOD   (the home page's client rows link to these two)
+# ------------------------------------------------------------
+[park-bench-deli]
+album  = food
+title  = Park Bench Deli
+date   = Feb 2023
+text   =
+photos = DSC07165.jpg, DSC07187.jpg, DSC07209.jpg, DSC07213.jpg, DSC07157.jpg, DSC07320.jpg
+
+[sundays-spirits]
+album  = food
+title  = Sundays Spirits
+date   = Jun 2022
+text   =
+photos = DSC08904.jpg, DSC07948.jpg, DSC08125.jpg, DSC08750.jpg, DSC03504.jpg, DSC03513.jpg

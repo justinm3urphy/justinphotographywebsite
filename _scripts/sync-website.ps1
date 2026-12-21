@@ -100,7 +100,7 @@ function Get-CoverImgTag($covers, $alt) {
     $attr = ""
     if ($covers.Count -gt 0) { $src = $covers | Get-Random }
     if ($covers.Count -gt 1) { $attr = " data-covers=`"" + ($covers -join "|") + "`"" }
-    return "<img src=`"$src`"$attr alt=`"$alt`" loading=`"lazy`">"
+    return "<img src=`"$src`"$attr alt=`"$alt album cover`" loading=`"lazy`">"
 }
 function Get-CoverRotator() {
     return '<script>document.querySelectorAll("[data-covers]").forEach(function(i){var l=i.dataset.covers.split("|");i.src=l[Math.floor(Math.random()*l.length)]})</script>'
@@ -108,6 +108,7 @@ function Get-CoverRotator() {
 
 function Get-ProjectTitle($p) {
     if ($p -eq "f1") { return "Formula 1" }
+    if ($p -eq "commission") { return "client work" }   # file and folder keep the old name, so no URL breaks
     return ($p -replace "_", " ")
 }
 
@@ -242,7 +243,7 @@ function Get-GalleryBlock($p) {
 
     if ($shoots.Count -eq 0) {
         $tiles = ""
-        foreach ($ph in $photos) { $tiles += Get-PhotoTile $ph "$p detail" $n; $n++ }
+        foreach ($ph in $photos) { $tiles += Get-PhotoTile $ph "$(Get-ProjectTitle $p) photograph by Justin Tang" $n; $n++ }
         if ($tiles -eq "") { $tiles = "            <!-- No images uploaded here yet -->`r`n" }
         return "    <section class=`"container`" style=`"padding-top: 0;`">`r`n        <div class=`"gallery-masonry`">`r`n$tiles        </div>`r`n    </section>`r`n"
     }
@@ -280,7 +281,8 @@ function Get-GalleryBlock($p) {
         $html += "            <h2 class=`"shoot-title`">$(Esc-Attr $sec.title)</h2>`r`n"
         if ($sec.text -ne '') { $html += "            <p class=`"shoot-text`">$(Esc-Attr $sec.text)</p>`r`n" }
         $html += "        </header>`r`n        <div class=`"gallery-masonry`">`r`n"
-        foreach ($ph in $sec.photos) { $html += Get-PhotoTile $ph "$($sec.title), $p photograph" $n; $n++ }
+        $lead = if ($sec.slug -eq 'more') { "" } else { "$($sec.title), " }
+        foreach ($ph in $sec.photos) { $html += Get-PhotoTile $ph "$lead$(Get-ProjectTitle $p) photograph by Justin Tang" $n; $n++ }
         $html += "        </div>`r`n    </section>`r`n"
     }
     return $html
@@ -383,13 +385,8 @@ foreach ($p in $projects) {
 $projectsHtmlStr = ""
 
 foreach ($p in $projects) {
-    if ($p -eq "f1") {
-        $title = "Formula 1"
-        $link = "project-f1.html"
-    } else {
-        $title = $p -replace "_", " "
-        $link = "project-${p}.html"
-    }
+    $title = Get-ProjectTitle $p
+    $link = "project-${p}.html"
     
     $coverImg = Get-CoverImgTag (Get-CoverPaths $p) $title
 
@@ -411,8 +408,8 @@ $projectsContent = @"
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Longer bodies of work, grouped by what they were for. Automotive, aviation, concerts, food and commissions.">
-    <title>Projects — Justin Tang</title>
+    <meta name="description" content="Longer bodies of work, grouped by what they were for. Automotive, aviation, concerts, food and client work.">
+    <title>Projects — Justin Tang Photography, Singapore</title>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -421,9 +418,10 @@ $projectsContent = @"
     <link rel="canonical" href="https://cogroup.studio/projects.html">
     <noscript><style>.reveal{opacity:1;translate:none}</style></noscript>
     <meta property="og:title" content="Projects — Justin Tang">
-    <meta property="og:description" content="Longer bodies of work, grouped by what they were for. Automotive, aviation, concerts, food and commissions.">
+    <meta property="og:description" content="Longer bodies of work, grouped by what they were for. Automotive, aviation, concerts, food and client work.">
     <meta property="og:image" content="https://cogroup.studio/images/main_page/background/MSP08212.jpg">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Justin Tang Photography">
     <meta property="og:url" content="https://cogroup.studio/projects.html">
     <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -438,6 +436,7 @@ $projectsContent = @"
             <li><a href="projects.html" class="nav-link" style="opacity: 0.6;">projects</a></li>
             <li><a href="gallery.html" class="nav-link">gallery</a></li>
             <li><a href="meetme.html" class="nav-link">meet me</a></li>
+            <li><a href="#contact" class="nav-link">contact</a></li>
         </ul>
     </nav>
     <main>
@@ -519,7 +518,7 @@ foreach ($img in ($galleryFiles | Sort-Object Name)) {
     $fmt   = $img.Directory.Name
     $full  = "images/gallery/$fmt/" + $img.Name
     $thumb = if (Test-Path "images\gallery\$fmt\thumbs\$($img.Name)") { "images/gallery/$fmt/thumbs/" + $img.Name } else { $full }
-    $htmlStrGallery += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`"$(Get-CaptionAttrs $full "gallery")$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
+    $htmlStrGallery += "            <div class=`"gallery-photo reveal`"$(Get-RatioStyle $thumb)><img src=`"$thumb`" data-full=`"$full`"$(Get-CaptionAttrs $full "Photograph by Justin Tang")$(Get-LoadAttrs $n) decoding=`"async`"$(Get-DimAttrs $thumb)></div>`r`n"
     $n++
 }
 
@@ -552,7 +551,7 @@ if (Test-Path "index.html") {
         # the hero never rotated. Anchored on id="hero-img", which is unique.
         $heroPattern = '<img src="[^"]*" alt="[^"]*" class="hero-image" id="hero-img"[^>]*>'
         if ($indexContent -match $heroPattern) {
-            $indexContent = $indexContent -replace $heroPattern, "<img src=`"$heroPath`" alt=`"Justin Tang Photography`" class=`"hero-image`" id=`"hero-img`" fetchpriority=`"high`" decoding=`"async`">"
+            $indexContent = $indexContent -replace $heroPattern, "<img src=`"$heroPath`" alt=`"Featured photograph by Justin Tang`" class=`"hero-image`" id=`"hero-img`" fetchpriority=`"high`" decoding=`"async`">"
             Write-Host "Hero image set to: $($randomHero.Name)"
         } else {
             Write-Host "WARNING: could not find the hero image tag in index.html - hero not rotated." -ForegroundColor Yellow
@@ -594,15 +593,9 @@ if (Test-Path "index.html") {
     for ($i=0; $i -lt $slots; $i++) {
         $p = $shuffledProjects[$i]
         
-        if ($p -eq "f1") {
-            $title = "Formula 1"
-            $link = "project-f1.html"
-        } else {
-            $title = $p -replace "_", " "
-            # Capitalize first letter properly
-            $title = $title.Substring(0,1).ToUpper() + $title.Substring(1)
-            $link = "project-${p}.html"
-        }
+        $title = Get-ProjectTitle $p
+        $title = $title.Substring(0,1).ToUpper() + $title.Substring(1)
+        $link = "project-${p}.html"
         
         $coverImg = Get-CoverImgTag (Get-CoverPaths $p) $title
         $style = "bento-item"

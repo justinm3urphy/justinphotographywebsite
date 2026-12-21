@@ -351,3 +351,10 @@ images/projects/f1/4x5/DSC01097.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 2
 images/projects/f1/4x5/DSC01306.jpg |  | 1/1250s f/6.3 600mm | 2024-09-20 . FE 200-600mm
 images/projects/f1/4x5/DSC01081.jpg |  | 1/1250s f/6.3 211mm | 2024-09-20 . FE 200-600mm
 images/projects/f1/4x5/DSC01399.jpg |  | 1/2500s f/2.8 137mm | 2024-09-20 . FE 70-200mm
+
+# --- food ---
+images/projects/food/4x5/DSC07187.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC07209.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC07213.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC07157.jpg |  |  | export has no camera data
+images/projects/food/4x5/DSC07320.jpg |  |  | export has no camera data

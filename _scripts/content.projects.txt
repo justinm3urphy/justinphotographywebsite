@@ -5,4 +5,4 @@ projects.intro=Longer bodies of work, grouped by what they were for.
 site.footer_tagline=Got something in mind?
 site.email=justintangapple@gmail.com
 site.copyright=&copy; 2026 Justin Tang
-site.built_with=Built with Google Antigravity
+site.built_with=Site designed and built by me. <a href="mailto:justintangapple@gmail.com?subject=Website%20like%20yours">Want one?</a>

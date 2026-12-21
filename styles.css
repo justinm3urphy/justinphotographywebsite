@@ -1919,3 +1919,54 @@ a.client-link:active {
         transition-duration: 1ms;
     }
 }
+
+/* ============================================================
+   FIRST IMPRESSION (2026-12-18 audit)
+   ============================================================ */
+/* No banner photo yet: a short title band instead of a tall empty slab. */
+.project-hero:not([style]) {
+    height: 32vh !important;
+    padding: 5rem 0 0; /* drops the section padding; title sits clear of the nav */
+    background-color: transparent;
+}
+
+.project-hero:not([style])::after {
+    display: none;
+}
+
+.hero-cta {
+    align-self: flex-start;
+    margin: 1.75rem 0 0.75rem;
+}
+
+.work-cta {
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    #work-with-me .info-list {
+        margin-top: 0;
+    }
+}
+
+.footer-bottom {
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+.footer-bottom a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Meet me: the same white tiles the home page puts client logos on. */
+.clients-grid .client-logo {
+    width: 6rem;
+    height: 6rem;
+    background: #fff;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
